@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why choose CoreStory? Here’s the proof. — CoreStory V3</title>
+<meta name="description" content="Why choose CoreStory? See what we tested, what passed, what failed, why it matters, and what the evidence does not yet prove.">
+<link rel="canonical" href="https://v3.corestory.ai/proof">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="Why choose CoreStory? Here’s the proof. — CoreStory V3">
+<meta property="og:description" content="CoreStory found relevant code, connected answers to source evidence, and caught a configuration regression in a measured COBOL evaluation.">
+<meta property="og:url" content="https://v3.corestory.ai/proof">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-proof-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why choose CoreStory? Here’s the proof. — CoreStory V3">
+<meta name="twitter:description" content="CoreStory found relevant code, connected answers to source evidence, and caught a configuration regression in a measured COBOL evaluation.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-proof-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'proof'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a>
+    <nav class="label" aria-label="Main navigation"><a href="index.html">V3 home</a><a href="proof.html" aria-current="page" data-content-id="v3/proof" data-content-type="evidence">Proof</a><a href="install-config.html">Reference</a></nav>
+  </div>
+</header>
+<main id="main" class="proof-main">
+  <section class="proof-hero" data-surface="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow code">Why CoreStory · Public evidence</p>
+        <h1>Why choose CoreStory? Here’s the proof.</h1>
+        <p class="subtitle body-large">CoreStory helps teams understand unfamiliar software before they change it. On a public COBOL application, we tested whether it could find the right code, explain why it matters, and show the source behind the answer.</p>
+        <p class="proof-summary">The short version: the measured configuration passed the pre-declared bar in all three test groups, including four of five business-language retrieval checks. Every counted higher-order finding was connected to source evidence. When the setup changed and retrieval quality fell, the same test rejected it.</p>
+        <div class="proof-value" aria-label="What CoreStory is being tested to do">
+          <div><strong>Find the right code</strong><span>Answer business questions by locating the relevant implementation.</span></div>
+          <div><strong>Explain why it matters</strong><span>Connect code structure to business behavior and system capability.</span></div>
+          <div><strong>Show the source behind the answer</strong><span>Keep higher-order findings linked to inspectable code evidence.</span></div>
+        </div>
+        <nav class="proof-nav" aria-label="Evidence sections"><a href="#results">What we proved</a><a href="#why-it-matters">Why it matters</a><a href="#method">How we tested</a><a href="#limitations">What we have not proved</a><a href="#provenance">Source record</a><a href="benchmarks.html" data-content-id="v3/benchmarks" data-content-type="evidence">Benchmarks</a></nav>
+      </div>
+      <aside class="evidence-cut" aria-label="Evidence cut">
+        <dl>
+          <div><dt>Evidence cut</dt><dd>2026-09-24</dd></div>
+          <div><dt>Corpus</dt><dd>CardDemo · COBOL</dd></div>
+          <div><dt>Gate</dt><dd>carddemo-v2</dd></div>
+          <div><dt>Evidence ID</dt><dd>PE-001</dd></div>
+          <div><dt>Maturity</dt><dd>Validated internally</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-section" aria-labelledby="scope-title">
+    <div class="wrap">
+      <p class="eyebrow code">How to read this page</p>
+      <h2 class="headline-section" id="scope-title">Maturity is part of the claim.</h2>
+      <p>Labels describe the evidence state, not a product tier. Only the validated CardDemo gate is used for quantitative public claims here.</p>
+      <div class="maturity-rail" aria-label="Evidence maturity labels">
+        <div><strong>Available</strong><span>Implemented and inspectable in a pinned repository.</span></div>
+        <div><strong>Validated</strong><span>Measured against a declared method and retained artifact.</span></div>
+        <div><strong>Prototype</strong><span>Exploratory implementation; not current product behavior.</span></div>
+        <div><strong>Proposed</strong><span>Future method or capability; no result claimed.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-section" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="eyebrow code">01 — Results · PE-001</p>
+      <h2 class="headline-section" id="results-title">The test passed with the intended configuration and failed after the setup changed.</h2>
+      <p>We ran the same 13 pre-registered checks against the same public COBOL application. Five checks tested code structure, five asked business-language questions and expected the right source files, and three checked capability output and links back to evidence.</p>
+      <div class="proof-takeaway" id="why-it-matters">
+      <h3>Why this matters</h3>
+      <p>A useful code-intelligence system should not merely return an answer. It should find the relevant implementation, preserve the evidence behind its conclusions, and reveal when a configuration change makes its answers less dependable.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="CardDemo gate results">
+        <table class="evidence-ledger">
+          <thead><tr><th scope="col">Run</th><th scope="col">Status</th><th scope="col">Band scores</th><th scope="col">Grounding inventory</th><th scope="col">Observed boundary</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Verified configuration</strong><br>CardDemo · intended model setup</td>
+              <td><span class="status status-pass">PASS</span></td>
+              <td><span class="metric">100% / 80% / 100%</span><br>Bars: 70% / 70% / 50%</td>
+              <td>59 stored Tier-3 findings<br>474 evidence edges<br>0 without an evidence edge</td>
+              <td>Four of five meaning checks hit within the scored rank window. The transaction-list query missed.</td>
+            </tr>
+            <tr>
+              <td><strong>Changed configuration</strong><br>CardDemo · different model role used during ingest</td>
+              <td><span class="status status-fail">FAIL</span></td>
+              <td><span class="metric">100% / 60% / 100%</span><br>Meaning fell below the 70% bar</td>
+              <td>367 stored Tier-3 findings<br>3,923 evidence edges<br>0 without an evidence edge</td>
+              <td>The interest-calculation and transaction-list retrieval checks missed. The test caught the regression instead of presenting a weaker answer as acceptable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Measured observation:</strong> the verified configuration passed; the changed configuration failed because its meaning score dropped below the pre-declared bar. “0 without an evidence edge” measures the presence of source links, not independent factual accuracy, relevance, or completeness.</p>
+    </div>
+  </section>
+
+  <section class="proof-section" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <p class="eyebrow code">02 — Method</p>
+      <h2 class="headline-section" id="method-title">Questions and pass bars were versioned with the evaluator.</h2>
+      <div class="method-flow" aria-label="Evaluation method">
+        <div><span>01 · Corpus</span><strong>Public CardDemo snapshot</strong><br>COBOL application ingested into a Plot store.</div>
+        <div><span>02 · Structure</span><strong>5 SQL checks</strong><br>Callable units, data elements, imports, calls, endpoint noise.</div>
+        <div><span>03 · Meaning</span><strong>5 fixed queries</strong><br>Expected source path in ranked semantic-search results.</div>
+        <div><span>04 · Capability</span><strong>3 SQL checks</strong><br>Capabilities, higher-order findings, roll-up integrity.</div>
+        <div><span>05 · Verdict</span><strong>Band bars + hard grounding rule</strong><br>Any unevidenced higher-order finding fails the gate.</div>
+      </div>
+      <div class="proof-columns">
+        <article class="proof-panel">
+          <h3>Scoring</h3>
+          <ul>
+            <li>SQL assertions score 2 for a match and 0 for a miss.</li>
+            <li>Retrieval scores 2 for ranks 1–3, 1 below rank 3 but within the declared window, and 0 for a miss.</li>
+            <li>Each band is normalized to 100%.</li>
+            <li>Finding counts are not quality scores; the number of generated findings varied across model configurations.</li>
+          </ul>
+        </article>
+        <article class="proof-panel">
+          <h3>Admission</h3>
+          <ul>
+            <li>Structure: at least 70%.</li>
+            <li>Meaning: at least 70%.</li>
+            <li>Capability: at least 50%.</li>
+            <li>Grounding: zero order-3-or-higher findings without an evidence edge.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-section" id="reproduce" aria-labelledby="reproduce-title">
+    <div class="wrap">
+      <p class="eyebrow code">03 — Reproducibility</p>
+      <h2 class="headline-section" id="reproduce-title">The method is committed. Full independent replay still has gaps.</h2>
+      <div class="proof-columns">
+        <div>
+          <h3>Committed replay path</h3>
+          <ol>
+            <li>Check out the pinned Plot evaluation revision shown below.</li>
+            <li>Build Plot and pin the embedding and graph-semantics model configuration.</li>
+            <li>Ingest the named public CardDemo corpus and run refine.</li>
+            <li>Run <code>eval/run_gate.py</code> with <code>eval/questions-carddemo-v2.json</code>.</li>
+            <li>Compare the emitted scorecard with the retained pass and failure artifacts.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>What is not bundled</h3>
+          <ul>
+            <li>The evaluated SQLite stores are not committed.</li>
+            <li>The scorecards do not embed a unique run ID, corpus commit, ingest binary SHA, or complete model manifest.</li>
+            <li>Liveness timing and precision audit remain manual.</li>
+            <li>The retained runs were not independently reproduced from the runbook for this evidence cut.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-section" id="limitations" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="eyebrow code">04 — Limitations</p>
+      <h2 class="headline-section" id="limits-title">What this evidence does not establish.</h2>
+      <div class="proof-columns">
+        <ul>
+          <li><strong>One corpus:</strong> the gate covers one public CardDemo corpus, not a representative software estate.</li>
+          <li><strong>No explicit holdout:</strong> the committed gate has fixed questions and bars but no evidenced development/holdout split.</li>
+          <li><strong>Contamination risk:</strong> a public, well-known corpus is unsuitable for broad comparative code-understanding claims.</li>
+          <li><strong>Self-evaluation:</strong> the runner also graded its own SQL and path-match checks.</li>
+        </ul>
+        <ul>
+          <li><strong>Source-link boundary:</strong> the gate records evidence edges; it does not measure whether a linked source entails a finding.</li>
+          <li><strong>Coverage gaps:</strong> cross-file copybook and CICS <code>XCTL</code>/<code>LINK</code> flow remained unresolved.</li>
+          <li><strong>Model/config sensitivity:</strong> the failed run shows that ingest configuration can change retrieval outcomes.</li>
+          <li><strong>No operational inference:</strong> this is not a production-reliability result or a customer outcome, and it does not establish accuracy outside the declared checks.</li>
+        </ul>
+      </div>
+      <p>Private Tallgrass and agent-task work remains internal because the public evidence cut does not pin complete immutable fixtures, evaluator versions, and independently reviewable result rows. It is not used to support this page.</p>
+      <p>A separate <a href="benchmarks.html" data-content-id="v3/benchmarks" data-content-type="evidence">November 2026 benchmark report</a> presents newer agent-task results, including cost-per-fix comparisons. Its scope, method, and limitations are stated on that page; it is not evidence for PE-001.</p>
+    </div>
+  </section>
+
+  <section class="proof-section" id="provenance" aria-labelledby="provenance-title">
+    <div class="wrap">
+      <p class="eyebrow code">05 — Provenance</p>
+      <h2 class="headline-section" id="provenance-title">Stable references, without private infrastructure links.</h2>
+      <p>Repository evidence is pinned to an exact commit. Paths are labels for review; this public page does not expose private repository or Slack URLs.</p>
+      <ul class="provenance-list">
+        <li><strong>Plot evaluation revision</strong><code>a62debfc6de88f2e62800a2e5705caa130e7018d</code></li>
+        <li><strong>Gate definition</strong><code>eval/questions-carddemo-v2.json</code></li>
+        <li><strong>Evaluator</strong><code>eval/run_gate.py</code></li>
+        <li><strong>Passing artifact</strong><code>evidence/gate-scorecards/14b.md</code></li>
+        <li><strong>Failed artifact</strong><code>evidence/gate-scorecards/gpt55-drifted.md</code></li>
+        <li><strong>Reproduction notes</strong><code>RUNBOOK.md</code> and <code>eval/README.md</code></li>
+      </ul>
+      <p class="cta-block"><a class="cta cs-btn cs-btn-md cs-btn-primary" data-cta-location="proof-cta" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Request the evaluation packet →</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>CoreStory V3 · <a href="index.html">Home</a> · <a href="install-config.html">Reference</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span>
+  </div>
+</footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <div class="wrap">
+    <p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose. No session replay, advertising, or raw form values.</p>
+    <div class="privacy-actions">
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button>
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button>
+    </div>
+  </div>
+</section>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

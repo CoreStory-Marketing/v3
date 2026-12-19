@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Pattern Library | CoreStory V3</title><meta name="description" content="A library of industry best-of-breed spec artifacts — PRDs, tech specs, architecture docs, RFCs — structured so your agent can learn from the best before it writes yours.">
+<link rel="canonical" href="https://v3.corestory.ai/spec-library"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreStory"><meta property="og:title" content="Spec Pattern Library — v3"><meta property="og:description" content="Specs that agents can read, reproduce, and adapt."><meta property="og:url" content="https://v3.corestory.ai/spec-library"><meta property="og:image" content="https://v3.corestory.ai/assets/v3-spec-library-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-spec-library-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';"><link rel="stylesheet" href="assets/brand/dist/tokens.css"><link rel="stylesheet" href="assets/brand/design-system/components/bundle.css"><link rel="stylesheet" href="assets/brand/type-bindings.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="issue-intake.css"><script src="assets/brand/vendor/react.production.min.js" defer></script><script src="assets/brand/design-system/components/bundle.js" defer></script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'spec-library'};</script><script src="analytics-config.js"></script><script src="analytics-consent.js" defer></script>
+<style>
+  .spec-hero{padding:var(--space-16) 0 var(--space-12);border-bottom:1px solid var(--dark-gray);background-image:radial-gradient(circle,var(--dark-gray) 1px,transparent 1px);background-size:32px 32px;}
+  .spec-hero h1{margin:0 0 var(--space-6);font-size:clamp(40px,6vw,64px);line-height:.92;letter-spacing:-.02em;}
+  .spec-hero .subtitle{color:var(--ink-muted);font-size:18px;max-width:55ch;}
+  .spec-search{display:flex;gap:var(--space-4);margin-top:var(--space-8);align-items:center;}
+  .spec-search input{flex:1;max-width:480px;padding:12px 20px;border-radius:9999px;border:1px solid var(--dark-gray);background:var(--surface-raised);color:var(--ink);font-size:14px;font-family:var(--font-sans);outline:none;}
+  .spec-search input:focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+  .spec-search button{font-family:var(--font-sans);}
+  .spec-filters{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--dark-gray);padding:var(--space-4) 0;margin-bottom:var(--space-4);}
+  .spec-filters button{padding:8px 16px;font-size:14px;background:none;border:none;cursor:pointer;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--font-sans);}
+  .spec-filters button.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink-accent);}
+  .spec-sort{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-muted);}
+  .spec-sort button{font-size:12px;padding:4px 12px;border-radius:9999px;border:1px solid var(--dark-gray);cursor:pointer;background:none;color:var(--ink-muted);font-family:var(--font-sans);}
+  .spec-sort button.active{background:var(--ink);color:var(--surface);border-color:var(--ink);}
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-6);padding:var(--space-12) 0 var(--space-16);}
+  .spec-card{background:var(--surface-raised);border:1px solid var(--dark-gray);border-radius:8px;overflow:hidden;cursor:pointer;transition:box-shadow 0.15s,transform 0.15s;}
+  .spec-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.3);transform:translateY(-2px);}
+  .spec-card-thumb{height:120px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--dark-gray);background:linear-gradient(135deg,var(--surface-raised),var(--surface));}
+  .spec-card-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;background:var(--ink);color:var(--surface);}
+  .spec-card-icon.amber{background:var(--amber);color:var(--ink);}
+  .spec-card-icon.cornflower{background:var(--cornflower);color:var(--surface);}
+  .spec-card-icon.teal{background:var(--teal);color:var(--surface);}
+  .spec-card-icon.forest{background:var(--forest);color:var(--surface);}
+  .spec-card-icon.gold{background:var(--gold);color:var(--ink);}
+  .spec-card-body{padding:var(--space-5);}
+  .spec-card-body h3{font-size:14px;font-weight:600;margin:0 0 var(--space-1);}
+  .spec-card-body p{font-size:12px;color:var(--ink-muted);margin:0 0 var(--space-4);line-height:1.5;}
+  .spec-card-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .spec-tag{font-size:11px;padding:2px 8px;background:var(--surface);border:1px solid var(--dark-gray);border-radius:9999px;color:var(--ink-muted);font-family:var(--font-mono);}
+  .spec-card-uses{font-size:12px;color:var(--ink-muted);margin-left:auto;opacity:.5;}
+  .spec-type{font-size:11px;color:var(--ink-muted);font-family:var(--font-mono);display:block;margin-top:4px;}
+  .spec-banner{background:var(--surface-raised);border-top:1px solid var(--dark-gray);border-bottom:1px solid var(--dark-gray);}
+  .spec-banner .wrap{display:flex;gap:var(--space-12);align-items:flex-start;padding:var(--space-16) var(--space-6);}
+  .spec-banner .wrap>div{flex:1;}
+  .spec-banner h2{margin:0 0 var(--space-4);}
+  .spec-banner p{color:var(--ink-muted);font-size:14px;margin:0 0 var(--space-6);line-height:1.6;}
+  .spec-code{background:var(--surface);border:1px solid var(--dark-gray);border-radius:8px;padding:var(--space-6);font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);line-height:1.7;}
+  .spec-code .cmt{color:var(--ink-muted);opacity:.6;}
+  .spec-code .key{color:var(--teal);}
+  .spec-code .val{color:var(--cornflower);}
+  .spec-code .str{color:var(--amber);}
+  .spec-code .cmd{color:var(--ink);}
+  .spec-share{border-top:1px solid var(--dark-gray);padding:var(--space-16) 0;}
+  .spec-card-center{text-align:center;}
+  .spec-share h2{margin:0 0 var(--space-4);}
+  .spec-link{font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;}
+  .code-block-note{display:block;margin-top:8px;}
+  .full-width{padding:0;}
+  .spec-share .wrap{display:flex;gap:var(--space-12);align-items:flex-start;}
+  .spec-share .wrap>div{flex:1;}
+  .spec-share p{color:var(--ink-muted);font-size:14px;margin:0 0 var(--space-4);line-height:1.6;}
+  @media(max-width:800px){
+    .spec-banner .wrap,.spec-share .wrap{flex-direction:column;}
+    .spec-hero h1{font-size:36px;}
+    .spec-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner"><div class="wrap"><a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a><nav class="label" aria-label="Main navigation"><a href="index.html" data-cta-location="spec-header">V3 home</a><a href="spec-library.html" aria-current="page">Specs</a><button class="privacy-manage" type="button" data-issue-open>Find an issue?</button></nav></div></header>
+
+<main id="main" class="full-width">
+  <section class="spec-hero"><div class="wrap">
+    <p class="eyebrow code">Persistent Spec Layer</p>
+    <h1>Specs that agents can read, reproduce, and adapt.</h1>
+    <p class="subtitle">A library of industry best-of-breed spec artifacts — PRDs, tech specs, architecture docs, RFCs — structured so your agent can learn from the best before it writes yours.</p>
+    <div class="spec-search">
+      <input type="text" placeholder="Search specs — try 'microservices PRD' or 'auth tech spec'">
+      <button class="cs-btn cs-btn-md cs-btn-primary">Search</button>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="spec-filters">
+      <button class="active">All specs</button>
+      <button>PRDs</button>
+      <button>Tech specs</button>
+      <button>Architecture</button>
+      <button>RFCs</button>
+      <button>Runbooks</button>
+    </div>
+    <div class="spec-sort">
+      <span>Sort by:</span>
+      <button class="active">Popular</button>
+      <button>Recent</button>
+      <button>A-Z</button>
+    </div>
+  </div></section>
+
+  <section class="spec-grid wrap">
+
+    <a class="spec-card" href="spec-showcase.html">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+        <span class="spec-type">PRD</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>Multi-Tenant Auth Service PRD</h3>
+        <p>Problem statement, user stories, success metrics, and phased rollout for a cross-product auth layer.</p>
+        <div class="spec-card-tags"><span class="spec-tag">oauth2</span><span class="spec-tag">multi-tenant</span><span class="spec-card-uses">2.4k uses</span></div>
+      </div>
+    </a>
+
+    <div class="spec-card">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon amber"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+        <span class="spec-type">TECH SPEC</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>Event Sourcing with Kafka — Tech Spec</h3>
+        <p>Schema design, partition strategy, consumer group topology, exactly-once semantics, and failure modes.</p>
+        <div class="spec-card-tags"><span class="spec-tag">kafka</span><span class="spec-tag">event-sourcing</span><span class="spec-card-uses">1.8k uses</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon cornflower"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg></div>
+        <span class="spec-type">ARCHITECTURE</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>Microservices → Modular Monolith Migration</h3>
+        <p>Decision record, trade-off analysis, strangler fig pattern, and service boundary redesign.</p>
+        <div class="spec-card-tags"><span class="spec-tag">architecture</span><span class="spec-tag">migration</span><span class="spec-card-uses">3.1k uses</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon teal"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <span class="spec-type">RFC</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>RFC: API Versioning and Deprecation Policy</h3>
+        <p>Proposal for semver-aligned API versioning, deprecation windows, sunset headers, and migration tooling.</p>
+        <div class="spec-card-tags"><span class="spec-tag">api-design</span><span class="spec-tag">versioning</span><span class="spec-card-uses">920 uses</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon forest"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg></div>
+        <span class="spec-type">PRD</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>Real-Time Dashboard — Product Requirements</h3>
+        <p>User research synthesis, job stories, interactive prototype, and phased delivery with success criteria.</p>
+        <div class="spec-card-tags"><span class="spec-tag">analytics</span><span class="spec-tag">dashboard</span><span class="spec-card-uses">1.5k uses</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-thumb"><div class="spec-card-center">
+        <div class="spec-card-icon gold"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <span class="spec-type">TECH SPEC</span>
+      </div></div>
+      <div class="spec-card-body">
+        <h3>Zero-Downtime Database Migration Strategy</h3>
+        <p>Expand-contract pattern, dual-write phase, backfill, cutover checklist, and rollback plan.</p>
+        <div class="spec-card-tags"><span class="spec-tag">database</span><span class="spec-tag">migration</span><span class="spec-card-uses">2.9k uses</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="spec-banner"><div class="wrap">
+    <div>
+      <p class="eyebrow code">MCP Access</p>
+      <h2>Give your agent access to every spec in the library.</h2>
+      <p>Models can code, but they don't know what a great spec looks like. CoreStory connects your agent to reviewed spec artifacts. It studies before it writes — and the output reads like an experienced PM wrote it, not a chatbot.</p>
+      <div class="actions">
+        <a class="cs-btn cs-btn-md cs-btn-primary" data-cta-location="spec-mcp" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Get MCP access</a>
+      </div>
+    </div>
+    <div>
+      <div class="spec-code">
+        <span class="cmt"># One line of config</span><br>
+        <span class="key">"v3-specs"</span>: {<br>
+        &nbsp;&nbsp;<span class="key">"command"</span>: <span class="str">"npx"</span>,<br>
+        &nbsp;&nbsp;<span class="key">"args"</span>: [<span class="str">"@corestory/v3-mcp"</span>]<br>
+        }<br><br>
+        <span class="cmt"># Then ask your agent:</span><br>
+        <span class="cmd">"Find PRDs from fintech products that include<br>&nbsp;a phased rollout plan with success metrics."</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="spec-share"><div class="wrap">
+    <div>
+      <h2>Share a spec</h2>
+      <p>Got a spec your agent wrote that's worth sharing? Push it to a public GitHub repo with the topic <code>v3-spec</code>. Include a <code>RECIPE.md</code> — the brief another agent can follow to reproduce it. It appears here within the hour.</p>
+      <a href="/" class="spec-link">Read the recipe format →</a>
+    </div>
+    <div>
+      <div class="spec-code">
+        <span class="cmt"># Your repo structure</span><br>
+        <span class="key">specs/</span>multi-tenant-auth-prd/<br>
+        &nbsp;&nbsp;├── <span class="str">PRD.md</span><br>
+        &nbsp;&nbsp;├── <span class="str">RECIPE.md</span><br>
+        &nbsp;&nbsp;└── <span class="str">preview.png</span><br>
+        <span class="cmt code-block-note"># Topic: v3-spec</span>
+      </div>
+    </div>
+  </div></section>
+
+</main>
+<footer><div class="wrap"><span>CoreStory V3 · <a href="index.html">Home</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span></div></footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden><div class="wrap"><p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose.</p><div class="privacy-actions"><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button></div></div></section><script src="issue-intake.js" defer></script></body></html>

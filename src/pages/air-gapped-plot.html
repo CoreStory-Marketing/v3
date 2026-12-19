@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plot without workload egress — CoreStory V3</title>
+<meta name="description" content="An evidence-led Azure proof of concept for running Plot and a local model without a configured workload egress path.">
+<link rel="canonical" href="https://v3.corestory.ai/air-gapped-plot">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="Plot without workload egress — CoreStory V3">
+<meta property="og:description" content="Azure PoC: immutable image, offline media, local model, and layered egress controls.">
+<meta property="og:url" content="https://v3.corestory.ai/air-gapped-plot">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-air-gapped-plot-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plot without workload egress — CoreStory V3">
+<meta name="twitter:description" content="Azure PoC: immutable image, offline media, local model, and layered egress controls.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-air-gapped-plot-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'air-gapped-plot'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a>
+    <nav class="label" aria-label="Main navigation"><a href="index.html">V3 home</a><a href="proof.html">Proof</a><a href="air-gapped-plot.html" aria-current="page" data-content-id="v3/air-gapped-plot" data-content-type="field-note">Air-gapped</a><a href="install-config.html">Reference</a></nav>
+  </div>
+</header>
+<main id="main" class="proof-main">
+  <section class="proof-hero" data-surface="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow code">NETWORK-ISOLATED APPLIANCE · PROTOTYPE</p>
+        <h1>Code intelligence where outbound access is not allowed.</h1>
+        <p class="subtitle body-large">This Azure proof of concept packages Plot and a local coding model into an immutable VM image. The workload has no configured public egress path, and Plot talks to llama.cpp over 127.0.0.1.</p>
+        <p class="proof-summary">This is a tested repository contract, not a generally available appliance, not a production-reliability result, not a compliance certification, and not a claim of physical air-gap accreditation.</p>
+        <nav class="proof-nav" aria-label="Field note sections"><a href="#boundary">Boundary</a><a href="#composition">Composition</a><a href="#sizing">Sizing</a><a href="#verify">Verify</a><a href="#limits">Limits</a></nav>
+      </div>
+      <aside class="evidence-cut" aria-label="Evidence cut">
+        <dl>
+          <div><dt>Evidence cut</dt><dd>2026-11-13</dd></div>
+          <div><dt>Environment</dt><dd>Azure PoC</dd></div>
+          <div><dt>VM envelope</dt><dd>80 GiB configuration</dd></div>
+          <div><dt>Evidence ID</dt><dd>PE-002</dd></div>
+          <div><dt>Maturity</dt><dd>Prototype</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-section" id="boundary" aria-labelledby="boundary-title">
+    <div class="wrap">
+      <p class="eyebrow code">01 — Workload boundary</p>
+      <h2 class="headline-section" id="boundary-title">Deny outbound at the cloud and guest layers.</h2>
+      <p>The implementation defines configuration controls. They remain Available rather than Validated until a deployed VM produces resource readback and retained negative probes.</p>
+      <div class="control-ledger">
+        <article><strong>No public IP</strong><span>There is no internet-routable workload interface.</span></article>
+        <article><strong>No NAT or configured gateway</strong><span>The subnet has Azure default outbound access disabled.</span></article>
+        <article><strong>Deny-all outbound NSG</strong><span>An explicit priority rule denies outbound traffic.</span></article>
+        <article><strong>Guest nftables</strong><span>The output and forward chains drop traffic except loopback.</span></article>
+        <article><strong>Loopback services</strong><span>Plot binds to 127.0.0.1:8080 and llama.cpp to 127.0.0.1:8081.</span></article>
+        <article><strong>Offline media</strong><span>Images, models, and repositories cross the boundary through checksum-verified read-only media.</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-section" id="composition" aria-labelledby="composition-title">
+    <div class="wrap">
+      <p class="eyebrow code">02 — Appliance composition</p>
+      <h2 class="headline-section" id="composition-title">Prepare while connected. Operate without workload egress.</h2>
+      <div class="method-flow" aria-label="Appliance flow">
+        <div><span>01 · Prepare</span><strong>Immutable gallery image</strong><br>Install Podman, Plot, llama.cpp, and the guest policy on a connected builder.</div>
+        <div><span>02 · Transfer</span><strong>Offline media</strong><br>Export OCI archives, model weights, and repository content with SHA-256 manifests.</div>
+        <div><span>03 · Verify</span><strong>Read-only import</strong><br>Reject writable media and mismatched checksums before import.</div>
+        <div><span>04 · Run</span><strong>Local services</strong><br>Podman Quadlets run Plot and llama.cpp over loopback.</div>
+        <div><span>05 · Inspect</span><strong>Explicit evidence</strong><br>Read back infrastructure, firewall, listeners, and negative egress probes.</div>
+      </div>
+      <p>The Azure management plane remains outside the workload boundary. This pattern removes the application's dependency on package registries, model registries, and hosted inference during operation; it does not eliminate Azure's control plane.</p>
+    </div>
+  </section>
+
+  <section class="proof-section" id="sizing" aria-labelledby="sizing-title">
+    <div class="wrap">
+      <p class="eyebrow code">03 — Azure sizing · commercial reference</p>
+      <h2 class="headline-section" id="sizing-title">Start small. Change the envelope with the model.</h2>
+      <p>Figures below use public pay-as-you-go Linux rates for commercial West US 2 and 730 hours per month. They are a commercial planning envelope, not a quote. They exclude disks, software licenses, networking, support, reservations, savings plans, operations, and taxes.</p>
+      <p class="proof-summary">This page communicates the deployment concept and commercial planning envelope. The public proof repository carries the implementation details and validation procedure.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Azure sizing estimates">
+        <table class="evidence-ledger sizing-ledger">
+          <thead><tr><th scope="col">Profile</th><th scope="col">Azure SKU</th><th scope="col">Envelope</th><th scope="col">Compute estimate</th><th scope="col">Fit</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Profile"><strong>CPU demonstration</strong></td><td data-label="Azure SKU">Standard_D8s_v5</td><td data-label="Envelope">8 vCPU · 32 GiB RAM</td><td data-label="Compute estimate"><span class="metric">$280.32/month</span><br>$0.384/hour</td><td data-label="Fit">Qwen2.5-Coder-3B-Instruct Q4_K_M at low concurrency.</td></tr>
+            <tr class="gpu-spec-row"><td colspan="5"><strong>GPU specs</strong><span>No GPU</span></td></tr>
+            <tr><td data-label="Profile"><strong>Single-GPU 7B/14B</strong></td><td data-label="Azure SKU">Standard_NC8as_T4_v3</td><td data-label="Envelope">1× T4 · 16 GB GPU memory</td><td data-label="Compute estimate"><span class="metric">$548.96/month</span><br>$0.752/hour</td><td data-label="Fit">7B Q4 comfortably; 14B Q4 needs controlled context and concurrency.</td></tr>
+            <tr class="gpu-spec-row"><td colspan="5"><strong>GPU specs</strong><span>8 vCPU · 56 GiB RAM · 1× T4 (Turing) · 16 GB GDDR6 · 320+ GB/s · 65 FP16 TFLOPS · 70 W · single GPU</span></td></tr>
+            <tr><td data-label="Profile"><strong>32B/70B</strong></td><td data-label="Azure SKU">Standard_NC24ads_A100_v4</td><td data-label="Envelope">1× A100 · 80 GB GPU memory</td><td data-label="Compute estimate"><span class="metric">$2,681.29/month</span><br>$3.673/hour</td><td data-label="Fit">32B Q4 comfortably; 70B Q4 needs benchmarking and controlled context.</td></tr>
+            <tr class="gpu-spec-row"><td colspan="5"><strong>GPU specs</strong><span>24 vCPU · 220 GiB RAM · 1× A100 80GB PCIe (Ampere) · 80 GB HBM2e · 1.935 TB/s · 312 FP16 Tensor TFLOPS · 300 W · single GPU</span></td></tr>
+            <tr><td data-label="Profile"><strong>Kimi K2 planning</strong></td><td data-label="Azure SKU">2–4× Standard_ND96isr_H100_v5</td><td data-label="Envelope">16–32 H100 GPUs</td><td data-label="Compute estimate"><span class="metric">$143,547–$287,094/month</span></td><td data-label="Fit">Kimi K2 is outside the tested capacity envelope. This is a capacity range, not a throughput guarantee.</td></tr>
+            <tr class="gpu-spec-row"><td colspan="5"><strong>GPU specs</strong><span>Per VM: 96 vCPU · 1,900 GiB RAM · 8× H100 80GB SXM (Hopper) · 640 GB HBM3 total (80 GB/GPU) · 28 TiB local NVMe. Per GPU: 3.35 TB/s · 989 dense FP16 Tensor TFLOPS · up to 700 W · NVLink 4 (900 GB/s). Per VM: 8× 400 Gb/s NDR InfiniBand (3.2 Tbps aggregate).</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sizing-notes" aria-label="GPU sizing notes"><p><strong>Memory-fit notes.</strong> T4 has no BF16 or FP8; 14B models are tight in 16 GB once KV cache is included. A100 80GB fits 70B only with approximately 4-bit quantization; FP16 70B does not fit on one GPU. Multi-VM H100 serving needs the InfiniBand fabric; in a no-egress design, treat that fabric as a design consideration requiring separate validation, not a validated result.</p><p class="footnote">GPU specs: Nvidia datasheets and Microsoft Learn VM size documentation, retrieved November 13, 2026.</p></div>
+      <p>An 80 GiB Standard SSD request is billed at the 128 GiB E10 tier, approximately $9.60/month in the same commercial region before usage-dependent operations. Azure Government and DoD pricing, regional SKU availability, quota, capacity, and support terms require a Microsoft quote. Commercial rates are not a Government proposal.</p>
+    </div>
+  </section>
+
+  <section class="proof-section" id="verify" aria-labelledby="verify-title">
+    <div class="wrap">
+      <p class="eyebrow code">04 — Verification</p>
+      <h2 class="headline-section" id="verify-title">The public implementation is inspectable. Runtime proof is still open.</h2>
+      <div class="proof-columns">
+        <article class="proof-panel">
+          <h3>Available now</h3>
+          <ul><li>OpenTofu configuration and provider lock.</li><li>Guest nftables policy and Podman Quadlets.</li><li>Checksum-verified offline bundle workflow.</li><li>Static contract tests and successful public CI.</li></ul>
+        </article>
+        <article class="proof-panel">
+          <h3>Required before validation</h3>
+          <ul><li>Azure plan/apply and exact resource readback.</li><li>Guest firewall and loopback listener readback.</li><li>Negative DNS, TCP, and HTTP egress probes.</li><li>Offline startup and a Plot-to-llama.cpp request.</li></ul>
+        </article>
+      </div>
+      <p>No Azure resources were provisioned for this evidence cut. No live negative-egress probe has been retained.</p>
+    </div>
+  </section>
+
+  <section class="proof-section" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="eyebrow code">05 — Limits and provenance</p>
+      <h2 class="headline-section" id="limits-title">A reproducible starting point, not an accreditation claim.</h2>
+      <div class="proof-columns">
+        <ul><li>Azure-specific, single-VM proof with no HA, upgrade, recovery, latency, throughput, or long-duration reliability result.</li><li>The default model is a practical small profile, not a quality benchmark or production recommendation.</li><li>RHEL, Azure Government, and larger-model variants require their own image, quota, licensing, and runtime validation.</li></ul>
+        <ul><li>Kimi K2 is outside the tested capacity envelope.</li><li>Public commercial prices change and do not represent a negotiated or Government rate.</li><li>The appliance currently has local-trust semantics; remote user access needs authentication and tenant isolation.</li></ul>
+      </div>
+      <ul class="provenance-list">
+        <li><strong>Public source</strong><code>https://github.com/CoreStoryAI/plot-airgap-poc</code></li>
+        <li><strong>Evidence revision</strong><code>291d2ddd9bea6454759a35fd0b362a91c1dc0005</code></li>
+        <li><strong>Azure pricing method</strong><code>https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices</code></li>
+      </ul>
+      <p class="cta-block"><a class="cta cs-btn cs-btn-md cs-btn-primary" data-cta-location="airgap-cta" href="https://github.com/CoreStoryAI/plot-airgap-poc" data-content-id="github/corestoryai/plot-airgap-poc" data-content-type="source">Inspect the public proof →</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span>CoreStory V3 · <a href="index.html">Home</a> · <a href="proof.html">Proof</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span></div>
+</footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <div class="wrap"><p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose. No session replay, advertising, or raw form values.</p><div class="privacy-actions"><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button></div></div>
+</section>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

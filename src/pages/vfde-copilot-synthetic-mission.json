@@ -1,0 +1,49 @@
+{
+  "agent_surface": "GitHub Copilot CLI",
+  "evidence": {
+    "corestory_mcp": "required-separate-configuration",
+    "data_class": "synthetic repository fixture only"
+  },
+  "gaps": [
+    "unverified: no Copilot CLI execution was performed",
+    "unsupported: no live Azure tenant or customer repository is connected",
+    "unsupported: no Marketplace package or organization deployment exists",
+    "unverified: local-first CoreStory launcher behavior with Copilot CLI"
+  ],
+  "mission": "Resolve a synthetic authorization regression in a fictional Azure-hosted policy service.",
+  "schema": "https://v3.corestory.ai/schemas/vfde-copilot-synthetic-mission/1",
+  "steps": [
+    {
+      "checkpoint": "human-checkpoint: confirm repository and evidence boundary",
+      "phase": "Discover",
+      "skill": "corestory",
+      "status": "supported-skills-packaging-separate-mcp"
+    },
+    {
+      "checkpoint": "human-checkpoint: approve affected service boundary",
+      "phase": "Scope",
+      "skill": "feature-gap-analysis",
+      "status": "supported-skills-packaging-separate-mcp"
+    },
+    {
+      "checkpoint": "human-checkpoint: approve test and patch plan",
+      "phase": "Engineer",
+      "skill": "bug-resolver",
+      "status": "supported-skills-packaging-separate-mcp"
+    },
+    {
+      "checkpoint": "human-checkpoint: review hook files before any manual install",
+      "phase": "Validate",
+      "skill": "constraint-tickets",
+      "status": "manual-review-install-hook-artifact"
+    },
+    {
+      "checkpoint": "human-checkpoint: decide whether any ticket update is allowed",
+      "phase": "Transfer",
+      "skill": "using-corestory-with-jira",
+      "status": "unsupported-without-separately-connected-jira"
+    }
+  ],
+  "synthetic": true,
+  "title": "FICTIONAL: Azure service boundary recovery"
+}

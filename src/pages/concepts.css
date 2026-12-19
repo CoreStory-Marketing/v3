@@ -1,0 +1,42 @@
+/* Four-pillar concept pages: Control Room register. */
+.concept-main{padding:0;}
+.concept-hero{padding:var(--space-16) 0 var(--space-12);border-bottom:1px solid var(--dark-gray);background-image:radial-gradient(circle,var(--dark-gray) 1px,transparent 1px);background-size:32px 32px;}
+.concept-hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(320px,7fr);gap:var(--space-12);align-items:center;}
+.dynamic-bar{display:block;width:120px;height:6px;background:var(--gold);margin:var(--space-4) 0 var(--space-6);transform-origin:left;animation:bar-in 400ms cubic-bezier(.65,0,.35,1) both;}
+.concept-hero h1{margin:0 0 var(--space-6);font-size:clamp(48px,6vw,84px);line-height:.92;letter-spacing:-.02em;}
+.concept-hero .subtitle{color:var(--ink-muted);font-size:20px;max-width:55ch;}
+.concept-panel{background:var(--surface-raised);border:1px solid var(--dark-gray);border-radius:8px;padding:var(--space-8);min-height:390px;display:flex;flex-direction:column;justify-content:center;}
+.concept-panel svg{width:100%;height:auto;display:block;}
+.concept-section{padding:var(--space-16) 0;border-bottom:1px solid var(--dark-gray);}
+.concept-section h2{margin:0 0 var(--space-6);}
+.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);}
+.concept-card{background:var(--surface-raised);border:1px solid var(--dark-gray);border-radius:8px;padding:var(--space-6);}
+.concept-card h3{margin:var(--space-3) 0;font-family:var(--font-condensed);font-size:24px;line-height:1.05;}
+.concept-card p{color:var(--ink-muted);margin:0;}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);}
+.status-card{border:1px solid var(--dark-gray);padding:var(--space-6);border-radius:8px;}
+.status-card.direction{border-top:4px solid var(--gold);}
+.status-card h3{margin:0 0 var(--space-3);}
+.loop{font-family:var(--font-mono);color:var(--ink-accent);letter-spacing:.04em;text-align:center;padding:var(--space-6);border:1px solid var(--dark-gray);margin-top:var(--space-8);overflow-wrap:anywhere;}
+.pillar-nav{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8);}
+.pillar-nav a{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid var(--dark-gray);padding-bottom:4px;}
+.pillar-nav a[aria-current="page"]{color:var(--ink-accent);border-color:var(--gold);}
+@keyframes bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Ontology page: layer grid (3-col variant of status-grid) */
+.layers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-8);}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-bottom:var(--space-8);}
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-8);}
+
+/* Layer cards inside status-grid / layers-grid */
+.status-card .layer-num{font-family:var(--font-mono);font-size:14px;margin:0;}
+.status-card .layer-label{color:var(--ink-accent);margin:0;}
+.status-card .layer-desc{color:var(--ink-muted);font-size:14px;margin:var(--space-2) 0 0;}
+.status-card .metric-value{font-family:var(--font-condensed);font-size:48px;font-weight:700;color:var(--ink-accent);margin:0;}
+.status-card .metric-label{color:var(--ink-muted);font-size:14px;margin:var(--space-1) 0 0;}
+.note-muted{color:var(--ink-muted);font-size:14px;margin-top:var(--space-8);}
+.note-muted-top{color:var(--ink-muted);font-size:14px;margin-bottom:var(--space-6);}
+.note-muted-block{color:var(--ink-muted);font-size:14px;}
+
+@media(max-width:800px){.concept-hero .wrap{grid-template-columns:1fr}.concept-panel{min-height:300px}.concept-grid,.status-grid,.layers-grid,.metrics-grid,.phase-grid{grid-template-columns:1fr}.concept-hero{padding:var(--space-8) 0}.concept-section{padding:var(--space-12) 0}}
+@media(prefers-reduced-motion:reduce){.dynamic-bar{animation:none}}

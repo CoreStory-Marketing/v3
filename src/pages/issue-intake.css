@@ -1,0 +1,17 @@
+.issue-intake-launch{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:25;border:1px solid var(--dark-gray);border-radius:var(--radius-pill);background:var(--gold);color:var(--on-brand);padding:var(--space-3) var(--space-4);font:700 14px/1 var(--font-condensed);cursor:pointer;box-shadow:var(--shadow-md)}
+.issue-intake{width:min(720px,calc(100vw - var(--space-6)));max-height:calc(100vh - var(--space-6));padding:0;border:1px solid var(--dark-gray);border-radius:var(--radius-md);background:var(--surface-raised);color:var(--ink)}
+.issue-intake::backdrop{background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.issue-intake-panel{padding:var(--space-6)}
+.issue-intake-head{display:flex;justify-content:space-between;gap:var(--space-4);align-items:start;margin-bottom:var(--space-6)}
+.issue-intake-head h2{margin:0 0 var(--space-2)}
+.issue-intake-head p{margin:0;color:var(--ink-muted)}
+.issue-intake-close{border:0;background:transparent;color:var(--ink);font-size:28px;cursor:pointer}
+.issue-intake-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.issue-intake-grid label{display:flex;flex-direction:column;gap:var(--space-2);font:700 14px/1.2 var(--font-condensed)}
+.issue-intake-grid input,.issue-intake-grid select,.issue-intake-grid textarea{width:100%;border:1px solid var(--dark-gray);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);padding:var(--space-3);font:400 14px/1.4 var(--font-sans)}
+.issue-intake-grid textarea{min-height:120px;resize:vertical}
+.issue-intake-grid input[readonly]{color:var(--ink-muted)}
+.issue-intake-wide{grid-column:1/-1}
+.issue-intake-status{min-height:1.5em;margin:var(--space-4) 0;color:var(--ink-muted)}
+.issue-intake-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+@media(max-width:640px){.issue-intake-grid{grid-template-columns:1fr}.issue-intake-wide{grid-column:auto}.issue-intake-panel{padding:var(--space-4)}.issue-intake-launch{right:var(--space-3);bottom:var(--space-3);width:44px;height:44px;padding:0;overflow:hidden;text-indent:-999px}.issue-intake-launch::after{content:"!";display:grid;place-items:center;position:absolute;inset:0;text-indent:0;font-family:var(--font-condensed);font-size:20px;font-weight:700}}

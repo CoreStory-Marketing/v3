@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Tenant Auth Service PRD | CoreStory V3</title><meta name="description" content="A cross-product authentication and authorization layer supporting OAuth2/OIDC, SAML, SCIM provisioning, and row-level RBAC across five product lines with zero shared state leakage.">
+<link rel="canonical" href="https://v3.corestory.ai/spec-showcase"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreStory"><meta property="og:title" content="Multi-Tenant Auth Service — Product Requirements Document"><meta property="og:description" content="Problem statement, user stories, success metrics, and phased rollout for a cross-product auth layer."><meta property="og:url" content="https://v3.corestory.ai/spec-showcase"><meta property="og:image" content="https://v3.corestory.ai/assets/v3-spec-showcase-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-spec-showcase-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';"><link rel="stylesheet" href="assets/brand/dist/tokens.css"><link rel="stylesheet" href="assets/brand/design-system/components/bundle.css"><link rel="stylesheet" href="assets/brand/type-bindings.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="issue-intake.css"><script src="assets/brand/vendor/react.production.min.js" defer></script><script src="assets/brand/design-system/components/bundle.js" defer></script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'spec-showcase'};</script><script src="analytics-config.js"></script><script src="analytics-consent.js" defer></script>
+<style>
+  .showcase-main{max-width:760px;margin:0 auto;padding:var(--space-10) var(--space-6) var(--space-16);}
+  .showcase-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;background:var(--ink);color:var(--surface);}
+  .showcase-meta{display:flex;align-items:center;gap:var(--space-6);padding:var(--space-5) 0;border-top:1px solid var(--dark-gray);border-bottom:1px solid var(--dark-gray);font-size:12px;color:var(--ink-muted);margin-bottom:var(--space-10);flex-wrap:wrap;}
+  .showcase-body h2{font-size:20px;font-weight:600;margin:var(--space-10) 0 var(--space-3);}
+  .showcase-body h3{font-size:15px;font-weight:600;margin:var(--space-6) 0 var(--space-2);color:var(--ink-muted);}
+  .showcase-body p{font-size:14px;color:var(--ink);margin:0 0 var(--space-4);line-height:1.7;}
+  .showcase-body ul{font-size:14px;color:var(--ink);margin:0 0 var(--space-4);padding-left:18px;}
+  .showcase-body li{margin-bottom:var(--space-1);}
+  .showcase-body blockquote{border-left:3px solid var(--gold);padding:var(--space-3) var(--space-5);margin:var(--space-6) 0;background:var(--surface-raised);font-size:14px;color:var(--ink-muted);border-radius:0 4px 4px 0;}
+  .showcase-tag{font-size:11px;padding:2px 8px;background:var(--surface);border:1px solid var(--dark-gray);border-radius:9999px;color:var(--ink-muted);font-family:var(--font-mono);}
+  .showcase-actions{display:flex;align-items:center;gap:var(--space-4);margin-top:var(--space-12);padding-top:var(--space-10);border-top:1px solid var(--dark-gray);flex-wrap:wrap;}
+  .showcase-actions .meta-right{font-size:12px;color:var(--ink-muted);margin-left:auto;}
+  .showcase-header{margin-bottom:var(--space-8);}
+  .showcase-header-row{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4);}
+  .showcase-byline{font-size:12px;color:var(--ink-muted);}
+  .showcase-h1{font-size:clamp(28px,5vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 var(--space-3);}
+  .showcase-desc{font-size:15px;color:var(--ink-muted);line-height:1.6;max-width:600px;}
+  .showcase-tags-row{display:flex;align-items:center;gap:8px;margin-top:var(--space-5);flex-wrap:wrap;}
+  .showcase-meta .meta-right{margin-left:auto;}
+  .section-eyebrow{margin-bottom:var(--space-6);}
+  .full-width{padding:0;}
+  .related-section{border-top:1px solid var(--dark-gray);padding:var(--space-16) 0;}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4);}
+  .related-card{background:var(--surface-raised);border:1px solid var(--dark-gray);border-radius:8px;padding:var(--space-5);cursor:pointer;transition:box-shadow 0.15s;}
+  .related-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+  .related-card h4{font-weight:500;font-size:14px;margin:var(--space-1) 0;}
+  .related-card p{font-size:12px;color:var(--ink-muted);margin:0;}
+  a{color:inherit;}
+  @media(max-width:640px){.showcase-meta{gap:var(--space-3)}.related-grid{grid-template-columns:1fr}}
+</style>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner"><div class="wrap"><a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a><nav class="label" aria-label="Main navigation"><a href="index.html" data-cta-location="showcase-header">V3 home</a><a href="spec-library.html">Specs</a><button class="privacy-manage" type="button" data-issue-open>Find an issue?</button></nav></div></header>
+
+<main id="main" class="full-width">
+  <article class="showcase-main">
+
+    <div class="showcase-header">
+      <div class="showcase-header-row">
+        <span class="showcase-badge">PRD</span>
+        <span class="showcase-byline">Published by Stripe-alike · 2,431 agents used this</span>
+      </div>
+      <h1 class="showcase-h1">Multi-Tenant Auth Service — Product Requirements Document</h1>
+      <p class="showcase-desc">A cross-product authentication and authorization layer supporting OAuth2/OIDC, SAML, SCIM provisioning, and row-level RBAC across five product lines with zero shared state leakage.</p>
+      <div class="showcase-tags-row">
+        <span class="showcase-tag">oauth2</span><span class="showcase-tag">multi-tenant</span><span class="showcase-tag">rbac</span><span class="showcase-tag">sso</span><span class="showcase-tag">scim</span>
+      </div>
+    </div>
+
+    <div class="showcase-meta">
+      <span>Author: eng-platform@</span><span>Status: Approved</span><span>Last updated: Oct 2026</span><span>Version: 3.2</span>
+      <span class="meta-right">12 min read</span>
+    </div>
+
+    <div class="showcase-body">
+
+      <blockquote>
+        <strong>Decision:</strong> Build a centralized auth service with tenant-scoped isolation. Each product line gets its own logical tenant; shared infrastructure, zero shared state. Phase 1 delivers OAuth2/OIDC with RBAC. SAML and SCIM follow in Phase 2.
+      </blockquote>
+
+      <h2>1. Problem Statement</h2>
+      <p>CoreStory's five product lines — Admin, Pulse, Board, Coder, and Platform — each implement authentication independently. This has produced:</p>
+      <ul>
+        <li>Five separate user databases with inconsistent role models</li>
+        <li>Four different OAuth2 implementations (three of them buggy)</li>
+        <li>Zero shared session state — users re-authenticate between products</li>
+        <li>No centralized audit trail for access grants or revocations</li>
+        <li>Security reviews that must audit five codebases instead of one</li>
+      </ul>
+      <p>Enterprise customers expect SSO across our product suite. We lose deals because "your products don't work together" — and the root cause is auth fragmentation, not product capability.</p>
+
+      <h2>2. User Stories</h2>
+      <h3>Enterprise Admin (Priyanka)</h3>
+      <ul>
+        <li>As an enterprise admin, I want to configure SAML SSO once for my entire organization, so my 2,000 employees can access all CoreStory products without managing separate credentials.</li>
+        <li>As an enterprise admin, I want to provision and deprovision users via SCIM, so joiners get access on day one and leavers lose access within minutes.</li>
+        <li>As an enterprise admin, I want to assign role-based permissions per product, so my engineering team can access Coder but not Board financials.</li>
+      </ul>
+
+      <h3>Developer (Marcus)</h3>
+      <ul>
+        <li>As a developer, I want to register an OAuth2 client for my service in under five minutes, so I can ship features without auth becoming a bottleneck.</li>
+        <li>As a developer, I want clear, tested SDK examples for OAuth2 flows, so I don't have to read the RFC to integrate auth correctly.</li>
+      </ul>
+
+      <h3>Security Engineer (Jordan)</h3>
+      <ul>
+        <li>As a security engineer, I want a single audit log for all access grants and revocations, so I can answer "who had access to what and when" in under 60 seconds.</li>
+        <li>As a security engineer, I want tenant-scoped token issuance with enforceable boundaries, so a compromised token for Product A cannot access Product B's data.</li>
+      </ul>
+
+      <h2>3. Success Metrics</h2>
+      <ul>
+        <li><strong>Time to SSO enablement:</strong> enterprise customer goes from contract-sign to full-SSO across all products in under 4 hours (down from 2-3 weeks).</li>
+        <li><strong>Auth integration time:</strong> internal developer registers an OAuth2 client and ships a protected endpoint in under 30 minutes (down from 2 days).</li>
+        <li><strong>Offboarding speed:</strong> user deprovisioned across all products within 5 minutes of SCIM deactivation (down from "up to 48 hours, manual").</li>
+        <li><strong>Security audit time:</strong> "who accessed what" query returns results in under 60 seconds (down from "we'll need to check five systems").</li>
+        <li><strong>Tenant isolation:</strong> zero cross-tenant data access incidents in the first 6 months of production.</li>
+      </ul>
+
+      <h2>4. Non-Goals (Phase 1)</h2>
+      <ul>
+        <li>FIDO2/WebAuthn passkey support (Phase 3)</li>
+        <li>Fine-grained attribute-based access control (ABAC) — RBAC only</li>
+        <li>Federation with external identity providers beyond SAML and OIDC</li>
+        <li>Customer-managed encryption keys for auth data at rest</li>
+      </ul>
+
+      <h2>5. Phased Delivery</h2>
+      <h3>Phase 1 — Foundation (6 weeks)</h3>
+      <ul>
+        <li>Centralized auth service with tenant-scoped isolation</li>
+        <li>OAuth2/OIDC provider with confidential client registration</li>
+        <li>Role-based access control (admin, member, viewer per product)</li>
+        <li>Admin UI for client management and role assignment</li>
+        <li>Unified audit log with structured event schema</li>
+      </ul>
+      <h3>Phase 2 — Enterprise SSO (4 weeks)</h3>
+      <ul>
+        <li>SAML 2.0 identity provider integration</li>
+        <li>SCIM 2.0 provisioning and deprovisioning</li>
+        <li>Just-in-time user provisioning on first SSO login</li>
+        <li>IdP-initiated and SP-initiated SSO flows</li>
+      </ul>
+      <h3>Phase 3 — Advanced (TBD, post-adoption signal)</h3>
+      <ul>
+        <li>FIDO2/WebAuthn</li>
+        <li>Attribute-based access control</li>
+        <li>Cross-tenant delegation (parent/child org relationships)</li>
+      </ul>
+
+      <h2>6. Architecture Decision Record</h2>
+      <p><strong>ADR-042: Tenant isolation via separate signing keys, not separate databases.</strong></p>
+      <p>Each product line gets its own tenant namespace with a unique signing key. Tokens are scoped to their tenant at issuance. The authorization middleware enforces tenant boundaries at the API gateway — a token signed for Tenant A is rejected by Tenant B's services. This gives us logical isolation at the application layer without the operational cost of five separate database clusters.</p>
+
+      <h2>7. Open Questions</h2>
+      <ul>
+        <li>Should the admin UI be a separate product or embedded in each product's settings? (Leaning: separate, with deep-link integration.)</li>
+        <li>Do we support customer-managed IdP certificate rotation without a support ticket? (Leaning: yes, self-service with a 24-hour overlap window.)</li>
+        <li>What's the migration path for existing product-specific user databases? (Proposal: dual-write during Phase 1, cut over per product in Phase 2.)</li>
+      </ul>
+
+    </div>
+
+    <div class="showcase-actions">
+      <button class="cs-btn cs-btn-md cs-btn-primary">Copy spec → my workspace</button>
+      <button class="cs-btn cs-btn-md cs-btn-quiet">Download RECIPE.md</button>
+      <button class="cs-btn cs-btn-md cs-btn-quiet">Use with MCP</button>
+      <span class="meta-right">v3.2 · MIT licensed</span>
+    </div>
+
+  </article>
+
+  <section class="related-section"><div class="wrap">
+    <p class="eyebrow code section-eyebrow">More specs like this</p>
+    <div class="related-grid">
+      <div class="related-card">
+        <span class="eyebrow code">TECH SPEC</span>
+        <h4>OAuth2 Token Exchange & Refresh Strategy</h4>
+        <p>Token lifecycle, rotation policy, refresh grace periods.</p>
+      </div>
+      <div class="related-card">
+        <span class="eyebrow code">ARCHITECTURE</span>
+        <h4>API Gateway Authentication Middleware</h4>
+        <p>Envoy external auth, token introspection, caching strategy.</p>
+      </div>
+      <div class="related-card">
+        <span class="eyebrow code">RFC</span>
+        <h4>RFC: Tenant-Aware Rate Limiting</h4>
+        <p>Per-tenant quotas, token-bucket algorithm, fairness guarantees.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>CoreStory V3 · <a href="index.html">Home</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span></div></footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden><div class="wrap"><p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose.</p><div class="privacy-actions"><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button></div></div></section><script src="issue-intake.js" defer></script></body></html>

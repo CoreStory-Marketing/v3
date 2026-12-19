@@ -1,0 +1,230 @@
+{
+  "site": {
+    "id": "v3",
+    "name": "CoreStory V3",
+    "tagline": "Understood once. Everywhere you need.",
+    "canonicalOrigin": "https://v3.corestory.ai",
+    "canonicalParent": "https://corestory.ai",
+    "owner": "CoreStory Product + Marketing",
+    "contentPlane": "repository source until Payload CMS (ship-math#11) is live"
+  },
+  "theme": {
+    "primaryColor": "#ffd83a",
+    "brandRelease": "ds-v1",
+    "expression": "Control Room",
+    "audience": "Builder",
+    "mode": "dark"
+  },
+  "pages": {
+    "index": {
+      "source": "pages/index.html",
+      "publicPath": "/",
+      "title": "CoreStory V3 — Understood once. Everywhere you need.",
+      "og": {
+        "eyebrow": "CODE INTELLIGENCE FOR TEAMS AND THEIR AGENTS",
+        "headline": "Understood once. Everywhere you need.",
+        "accentWord": "Everywhere you need.",
+        "sub": "Risk · Speed · Governance · Evolution"
+      }
+    },
+    "slack-work-objects": {
+      "source": "pages/slack-work-objects.html",
+      "publicPath": "/slack-work-objects",
+      "title": "CoreStory × Slack — Work Objects presentation",
+      "standalone": true,
+      "og": {
+        "eyebrow": "PROTOTYPE WALKTHROUGH",
+        "headline": "Work worth keeping.",
+        "accentWord": "keeping.",
+        "sub": "Business Rules · Feature Briefs · Change Reviews"
+      }
+    },
+    "skills": {
+      "source": "pages/skills.html",
+      "publicPath": "/skills",
+      "title": "CoreStory Agent Skills — Skills, workflows, and solutions",
+      "og": {
+        "eyebrow": "AGENT SKILLS",
+        "headline": "Find the work. Give your agent the workflow.",
+        "accentWord": "workflow.",
+        "sub": "Delivery · Testing · Modernization · Diligence"
+      }
+    },
+    "install-config": {
+      "source": "pages/install-config.html",
+      "publicPath": "/install-config",
+      "title": "CoreStory V3 — Install & Config Guide",
+      "og": {
+        "eyebrow": "REFERENCE",
+        "headline": "Install & Config Constructions",
+        "accentWord": "Config",
+        "sub": "Binary, MCP, IDE integration, CI harness"
+      }
+    },
+    "proof": {
+      "source": "pages/proof.html",
+      "publicPath": "/proof",
+      "title": "Why choose CoreStory? Here’s the proof. — CoreStory V3",
+      "og": {
+        "eyebrow": "PUBLIC EVIDENCE · CUT 2026-09-24",
+        "headline": "Why choose CoreStory? Here’s the proof.",
+        "accentWord": "proof.",
+        "sub": "Find the right code · explain why it matters · show the source"
+      }
+    },
+    "air-gapped-plot": {
+      "source": "pages/air-gapped-plot.html",
+      "publicPath": "/air-gapped-plot",
+      "title": "Plot without workload egress — CoreStory V3",
+      "og": {
+        "eyebrow": "NETWORK-ISOLATED APPLIANCE · PROTOTYPE",
+        "headline": "Code intelligence where outbound access is not allowed.",
+        "accentWord": "outbound access",
+        "sub": "Azure PoC · immutable image · offline models · layered egress controls"
+      }
+    },
+    "benchmarks": {
+      "source": "pages/benchmarks.html",
+      "publicPath": "/benchmarks",
+      "title": "CoreStory V3 Benchmarks — measured agent outcomes",
+      "og": {
+        "eyebrow": "INTERNAL BENCHMARK · NOVEMBER 2026",
+        "headline": "Comparable outcomes at one-tenth the cost per fix.",
+        "accentWord": "one-tenth",
+        "sub": "Hard tickets, rule coverage, cost, method, and limitations"
+      }
+    },
+    "search-mcp": {
+      "source": "pages/search-mcp.html",
+      "publicPath": "/search-mcp",
+      "title": "Search MCP — Subscription Model",
+      "og": {
+        "eyebrow": "BUSINESS MODEL HYPOTHESIS",
+        "headline": "MCP is distribution, not the product.",
+        "accentWord": "product.",
+        "sub": "Governed search for every agent"
+      }
+    },
+    "ontologies": {
+      "source": "pages/ontologies.html",
+      "publicPath": "/ontologies",
+      "title": "Ontologies — CoreStory V3",
+      "og": {
+        "eyebrow": "PERSISTENT CODE INTELLIGENCE",
+        "headline": "Software structure is only half the story.",
+        "accentWord": "half the story.",
+        "sub": "SAO · SpecSpec · Requirements · Claims · Evidence"
+      }
+    },
+    "trust-engine": {
+      "source": "pages/trust-engine.html",
+      "publicPath": "/trust-engine",
+      "title": "Trust Engine — CoreStory V3",
+      "og": {
+        "eyebrow": "PERSISTENT CODE INTELLIGENCE",
+        "headline": "Evidence agents can rely on.",
+        "accentWord": "Evidence",
+        "sub": "Provenance · Freshness · Authority · Confidence"
+      }
+    },
+    "polymorphic-agent": {
+      "source": "pages/polymorphic-agent.html",
+      "publicPath": "/polymorphic-agent",
+      "title": "Polymorphic Agent — CoreStory V3",
+      "og": {
+        "eyebrow": "DIGITAL FORWARD DEPLOYED ENGINEER",
+        "headline": "Adapt the agent. Preserve the context.",
+        "accentWord": "context.",
+        "sub": "Discover · Scope · Engineer · Validate · Transfer"
+      }
+    },
+    "vfde": {
+      "source": "pages/vfde.html",
+      "publicPath": "/vfde",
+      "title": "vFDE — A CoreStory agent powered by goose",
+      "og": {
+        "eyebrow": "PROPOSED CONCEPT · SYNTHETIC CAPABILITY PROOF",
+        "headline": "An agent that arrives ready to understand.",
+        "accentWord": "ready to understand.",
+        "sub": "goose · CoreStory MCP · Agent Skills · reviewed outcomes"
+      }
+    },
+    "team-edition": {
+      "source": "pages/team-edition.html",
+      "publicPath": "/team-edition",
+      "title": "Team Edition — Proposed shared understanding | CoreStory V3",
+      "og": {
+        "eyebrow": "TEAM EDITION · PROPOSED",
+        "headline": "Your next teammate should start where you left off.",
+        "accentWord": "teammate",
+        "sub": "Dev · Pro · Team · Enterprise — packaging hypotheses"
+      }
+    },
+    "resolution-gain": {
+      "source": "pages/resolution-gain.html",
+      "publicPath": "/resolution-gain",
+      "title": "Boost Resolution — Proposed customer-local learning | CoreStory V3",
+      "og": {
+        "eyebrow": "CUSTOMER-LOCAL LEARNING · PROPOSED",
+        "headline": "When an answer is wrong, improve the understanding behind it.",
+        "accentWord": "understanding",
+        "sub": "Boost Resolution · Measure Resolution Gain · Review every change"
+      }
+    },
+    "shared-learning": {
+      "source": "pages/shared-learning.html",
+      "publicPath": "/shared-learning",
+      "title": "Shared Learning — Proposed synthetic research | CoreStory V3",
+      "og": {
+        "eyebrow": "SHARED LEARNING · PROPOSED",
+        "headline": "Give the next customer a better starting point.",
+        "accentWord": "starting point.",
+        "sub": "Opt-in patterns · Synthetic tests · Independent evaluation"
+      }
+    },
+    "living-intelligence": {
+      "source": "pages/living-intelligence.html",
+      "publicPath": "/living-intelligence",
+      "title": "Living Intelligence — CoreStory V3",
+      "og": {
+        "eyebrow": "PERSISTENT CODE INTELLIGENCE",
+        "headline": "Reviewed knowledge that compounds.",
+        "accentWord": "compounds.",
+        "sub": "Observe · Review · Promote · Reuse · Supersede"
+      }
+    },
+    "spec-library": {
+      "source": "pages/spec-library.html",
+      "publicPath": "/spec-library",
+      "title": "Spec Pattern Library — v3",
+      "og": {
+        "eyebrow": "PERSISTENT SPEC LAYER",
+        "headline": "Specs that agents can read, reproduce, and adapt.",
+        "accentWord": "adapt.",
+        "sub": "PRDs · Tech Specs · Architecture · RFCs"
+      }
+    },
+    "spec-showcase": {
+      "source": "pages/spec-showcase.html",
+      "publicPath": "/spec-showcase",
+      "title": "Multi-Tenant Auth Service PRD — v3 Spec Library",
+      "og": {
+        "eyebrow": "SPEC ARTIFACT",
+        "headline": "Multi-Tenant Auth Service — Product Requirements Document",
+        "accentWord": "Requirements",
+        "sub": "Problem statement, user stories, success metrics, phased delivery"
+      }
+    },
+    "vfde-copilot": {
+      "source": "pages/vfde-copilot.html",
+      "publicPath": "/vfde-copilot",
+      "title": "vFDE for GitHub Copilot — CoreStory-grounded engineering",
+      "og": {
+        "eyebrow": "PROPOSED CONCEPT · SYNTHETIC CAPABILITY PROOF",
+        "headline": "CoreStory-grounded engineering for GitHub Copilot.",
+        "accentWord": "GitHub Copilot.",
+        "sub": "Mission · Skills · MCP evidence · Reviewed outcome"
+      }
+    }
+  }
+}

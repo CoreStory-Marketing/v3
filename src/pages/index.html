@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline' https://posthog.lab.corestory.ai; connect-src 'self' https://posthog.lab.corestory.ai; img-src 'self' https: data:; object-src 'none'; base-uri 'self'">
+<title>CoreStory V3 — Understood once. Everywhere you need.</title>
+<meta name="description" content="CoreStory grounds Claude Code, Codex, Devin, Factory, Amp and Copilot in the Intelligence Model of your codebase, so agents and teams can work on code you can't afford to break: 0 production-breaking bugs from agents, 44% more tasks resolved, 70% lower LLM spend.">
+<link rel="canonical" href="https://v3.corestory.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="CoreStory V3 — Understood once. Everywhere you need.">
+<meta property="og:description" content="Let agents into the code you can't afford to break. Grounded, cited understanding for every agent and every engineer: 0 production-breaking bugs, 44% more tasks resolved, 70% lower LLM spend.">
+<meta property="og:url" content="https://v3.corestory.ai/">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-index-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoreStory V3 — Understood once. Everywhere you need.">
+<meta name="twitter:description" content="Let agents into the code you can't afford to break. Grounded, cited understanding for every agent and every engineer: 0 production-breaking bugs, 44% more tasks resolved, 70% lower LLM spend.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-index-og.png">
+<!-- ds-v1 bundle is unchanged; CSP prevents its legacy remote font import. -->
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<link rel="stylesheet" href="home.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'index'};</script>
+<!-- analytics.js is injected by analytics-consent.js AFTER the visitor accepts.
+     Never load it directly: that bypasses the consent gate entirely. -->
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+<script src="gallery-data.js"></script>
+<script src="explorer-data.js"></script>
+</head>
+<body>
+<header class="site" data-surface="banner">
+  <div class="wrap">
+    <a href="https://corestory.ai" aria-label="CoreStory home" data-content-id="corestory/home" data-content-type="website" data-external="corestory"><img class="brand-logo" src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-Gold-RGB.svg" alt="CoreStory" width="150" height="53"></a>
+    <span class="brand-tag">V3</span>
+    <nav class="primary" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Proof</a>
+      <a href="benchmarks.html" data-content-id="v3/benchmarks" data-content-type="evidence">Benchmarks</a>
+      <a href="air-gapped-plot.html" data-content-id="v3/air-gapped-plot" data-content-type="field-note">Air-gapped</a>
+      <a href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">Download</a>
+      <a href="#get-started">Get started</a>
+      <a href="skills.html" data-content-id="v3/skills" data-content-type="catalog">Skills</a>
+      <a href="vfde.html" data-content-id="v3/vfde" data-content-type="product-concept">vFDE</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#concepts">Concepts</a>
+      <a href="install-config.html" data-content-id="v3/install-config" data-content-type="reference">Reference</a>
+      <a href="/spec-library">Specs</a>
+      <a class="cta-nav" data-cta-location="index-nav" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Talk to an expert</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: Signal register. Black, oversized type, one gold word, one CTA, the live graph of a real repository. -->
+  <section class="hero" id="hero" data-surface="hero" data-section="hero" data-order="1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow-mono">Code Intelligence for teams and their agents</p>
+        <h1>Understood once.<br><span class="gold">Everywhere you need.</span></h1>
+        <p class="lede">CoreStory builds the Intelligence Model of your codebase once. Claude Code, Codex, Devin, Factory, Amp and Copilot then work from grounded, cited understanding instead of guesses, and so do your engineers. Let agents into the code you can't afford to break: in our runs, 0 production-breaking bugs from agents and 44% more tasks resolved.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">Download CoreStory</a>
+          <a class="btn btn-quiet" href="#why" data-content-id="v3/why" data-content-type="section">Why teams use it</a>
+          <a class="btn btn-quiet" href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Review the evidence</a>
+        </div>
+        <ul class="proof caps muted" aria-label="Measured results">
+          <li>0 production-breaking bugs from agents</li>
+          <li>44% more agent tasks resolved</li>
+          <li>25 of 26 IBM Bob Benchmark tasks</li>
+        </ul>
+      </div>
+      <div class="graph-col">
+        <svg id="hero-graph" class="graph animate" viewBox="0 0 600 600" role="img" aria-labelledby="hero-graph-title hero-graph-desc">
+          <title id="hero-graph-title">Module graph of a real repository from the gallery</title>
+          <desc id="hero-graph-desc">Each cluster is a top-level directory sized by file count; gold nodes are the module hubs. Drawn from the gallery data, not decoration.</desc>
+        </svg>
+        <div class="hero-caption eyebrow-mono"><span id="hero-graph-label">Module graph</span><span>Top-level directories · sized by files</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY: risk first, then speed, governance, evolution. Proof points are the approved brand set only. -->
+  <section class="block" id="why" data-surface="why" data-section="why" data-order="2">
+    <div class="wrap">
+      <div class="sec-head why-head">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="eyebrow-mono sec-num reveal r1">01 — Why</span>
+          <h2 class="headline-medium reveal r2" data-why-headline aria-live="polite">Unbreak Things. Then move fast.</h2>
+        </div>
+        <div class="why-carousel reveal r3" aria-roledescription="carousel" aria-label="Why teams use CoreStory">
+          <div class="why-slide is-active" data-why-slide data-why-title="Unbreak Things. Then move fast.">
+            <span class="eyebrow-mono">Risk · Remediate tickets</span>
+            <p class="lede body-large">Fix the right thing, with the evidence attached. Agents work from the modules, rules and call paths behind the ticket and cite the spans they used.</p>
+          </div>
+          <div class="why-slide" data-why-slide data-why-title="Understand once. Move faster." hidden>
+            <span class="eyebrow-mono">Speed · Onboard</span>
+            <p class="lede body-large">Discover the system once, not once per ticket. Every engineer and agent starts with grounded architecture, business rules and ownership.</p>
+          </div>
+          <div class="why-slide" data-why-slide data-why-title="Govern once. Coordinate everywhere." hidden>
+            <span class="eyebrow-mono">Governance · Coordinate</span>
+            <p class="lede body-large">Every answer cites its source. The spec architects, engineers and agents read is shared, read-only and inspectable.</p>
+          </div>
+          <div class="why-slide" data-why-slide data-why-title="Map the legacy. Build the evergreen." hidden>
+            <span class="eyebrow-mono">Evolution · Migrate</span>
+            <p class="lede body-large">Map legacy into Evergreen before the first line moves. CoreStory runs at mega scale across COBOL, PowerBuilder, C#, Java and more.</p>
+          </div>
+          <div class="why-controls" role="group" aria-label="Choose a reason">
+            <button type="button" aria-label="Show risk" aria-pressed="true" data-why-control="0">01</button>
+            <button type="button" aria-label="Show speed" aria-pressed="false" data-why-control="1">02</button>
+            <button type="button" aria-label="Show governance" aria-pressed="false" data-why-control="2">03</button>
+            <button type="button" aria-label="Show evolution" aria-pressed="false" data-why-control="3">04</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-4">
+        <article class="plate">
+          <span class="eyebrow-mono">Risk · Remediate tickets</span>
+          <h3>Fix the right thing, with the evidence attached.</h3>
+          <p class="plate-note plate-foot">Agents work from the modules, rules and call paths behind the ticket and cite the spans they used. 0 production-breaking bugs from agents in our runs, 44% more tasks resolved.</p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Speed · Onboard</span>
+          <h3>Discover once, not once per ticket.</h3>
+          <p class="plate-note plate-foot">Every ticket, new hire and agent session used to start by re-reading the codebase. Now they ask the system, not the one person who remembers it. Architecture, business rules and ownership, grounded in source, on day one.</p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Governance · Coordinate</span>
+          <h3>Every answer cites its source. Read-only, local, specified.</h3>
+          <p class="plate-note plate-foot">Spec-Driven Development: the spec architects, planners and engineers read is the spec the agent reads. Security and architecture can sign off because nothing is invented and nothing is written.</p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Evolution · Migrate</span>
+          <h3>Legacy into Evergreen, mapped before the first line moves.</h3>
+          <p class="plate-note plate-foot">Already in production for customers: mega-scale COBOL, PowerBuilder, C#, Java and other estates at real companies, ingested and modeled. The public gallery below shows the same engine on open code, 40+ languages.</p>
+        </article>
+      </div>
+      <div class="verify">
+        <div><span class="eyebrow-mono">Token economics</span><span class="v">Ingest once, answer from the model: 70% LLM cost reduction</span></div>
+        <div><span class="eyebrow-mono">Accuracy</span><span class="v">51% more accurate than traditional LLM approaches</span></div>
+        <div><span class="eyebrow-mono">Benchmark</span><span class="v">25 of 26 IBM Bob Benchmark tasks completed</span></div>
+        <div><span class="eyebrow-mono">Scope</span><span class="v">Read-only · local · every MCP client</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD: Control Room register. -->
+  <section class="block" id="download" data-surface="download" data-section="download" data-order="3">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="eyebrow-mono sec-num reveal r1">02 — Download</span>
+          <h2 class="headline-medium reveal r2">Get CoreStory.</h2>
+        </div>
+        <p class="lede body-large reveal r3">Get CoreStory is the canonical download center for CoreStory V3. Choose your platform, review the current release, and follow the installation guidance there.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="plate">
+          <span class="eyebrow-mono">CoreStory V3</span>
+          <h3>Download from Get CoreStory</h3>
+          <p class="plate-note">Use the dedicated download center for current artifacts, release notes, and installation instructions.</p>
+          <p class="plate-foot"><a class="btn btn-primary btn-sm" href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">Open downloads</a></p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Set up</span>
+          <h3>Configure your environment</h3>
+          <p class="plate-note plate-foot">After installing, use the V3 reference for MCP, IDE, and local configuration.</p>
+          <p class="plate-foot"><a class="btn btn-quiet btn-sm" href="install-config.html" data-content-id="v3/install-config" data-content-type="reference">Open reference</a></p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Verify</span>
+          <h3>Start with evidence</h3>
+          <p class="plate-note plate-foot">Review the published evidence and its stated scope before applying it to your environment.</p>
+          <p class="plate-foot"><a class="btn btn-quiet btn-sm" href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Review evidence</a></p>
+        </article>
+        <article class="plate">
+          <span class="eyebrow-mono">Need help?</span>
+          <h3>Talk to an expert</h3>
+          <p class="plate-note plate-foot">For deployment, evaluation, or enterprise requirements, talk with the CoreStory team.</p>
+          <p class="plate-foot"><a class="btn btn-quiet btn-sm" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Talk to an expert</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET STARTED -->
+  <section class="block" id="get-started" data-surface="get-started" data-section="get-started" data-order="4">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="eyebrow-mono sec-num reveal r1">03 — Get started</span>
+          <h2 class="headline-medium reveal r2">Four commands to a grounded agent.</h2>
+        </div>
+        <p class="lede body-large reveal r3">CoreStory Core ingests the repository once. CoreStory Services, MCP tools and grounded chat then work from the same graph, files, entities and source evidence.</p>
+      </div>
+
+      <div class="steps">
+        <ol class="stepper">
+          <li>
+            <div>
+              <h3>Install and verify</h3>
+              <p>Any method above. The binary must be on <span class="mono">PATH</span> or named in your client's MCP config.</p>
+              <pre class="cmd" data-platform="quickstart"><span class="p">$ </span>corestory --version<button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Ingest your repository</h3>
+              <p>Creates <span class="mono">.corestory/store.db</span>, embeds the corpus and runs graph-semantics refinement.</p>
+              <pre class="cmd" data-platform="quickstart"><span class="p">$ </span>cd your-repo &amp;&amp; corestory init &amp;&amp; corestory ingest &amp;&amp; corestory refine<button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Serve it over MCP</h3>
+              <p>Stdio transport, eight read-only tools. Drop <span class="mono">--no-watch</span> to re-ingest on file changes.</p>
+              <pre class="cmd" data-platform="quickstart"><span class="p">$ </span>corestory mcp --path "$PWD" --no-watch<button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Connect your agent</h3>
+              <p>A portable <span class="mono">.mcp.json</span> at the repo root is picked up by VS Code, Copilot, JetBrains and Cursor. Claude Code and Codex take the same server from the command line.</p>
+              <pre class="cmd" data-platform="mcp-json">{
+  "mcpServers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/corestory",
+      "args": ["mcp", "--path", "/absolute/path/to/repo", "--no-watch"]
+    }
+  }
+}<button class="copy" type="button" aria-label="Copy configuration"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></pre>
+              <p class="plate-note">Verify in VS Code: <span class="mono">MCP: List Servers</span> shows corestory with 8 tools. Per-client configs are in the <a href="install-config.html#ide" data-content-id="v3/install-config" data-content-type="reference">reference</a>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div>
+          <div class="diagram">
+            <!-- Notion source: CoreStory v3: Plan to Thanksgiving, last edited 2026-10-30. -->
+            <svg class="delivery-flow" viewBox="0 0 880 480" role="img" aria-labelledby="delivery-flow-title delivery-flow-desc" font-family="Roboto, system-ui, sans-serif">
+              <title id="delivery-flow-title">How CoreStory V3 moves from source to CoreStory services and agent experiences</title>
+              <desc id="delivery-flow-desc">A source repository flows into CoreStory Core, which builds a versioned intelligence snapshot. CoreStory Services presents the graph and files, while MCP tools and grounded chat use the same entities and evidence. Evidence returns to each experience with file and line citations.</desc>
+              <defs>
+                <marker id="delivery-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker>
+                <marker id="delivery-arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#378794"/></marker>
+
+              </defs>
+
+              <g class="delivery-legend" font-size="11" fill="#555555">
+                <line x1="24" y1="29" x2="48" y2="29" stroke="#000" stroke-width="1.5" marker-end="url(#delivery-arrow)"/><text x="58" y="33">Source and intelligence flow</text>
+                <line x1="260" y1="29" x2="284" y2="29" stroke="#378794" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#delivery-arrow-teal)"/><text x="294" y="33">Grounded evidence</text>
+                <circle cx="432" cy="29" r="4" fill="#ffd83a"/><text x="444" y="33">Active delivery path</text>
+              </g>
+
+              <g class="delivery-node delivery-node-source">
+                <rect x="24" y="168" width="172" height="110" fill="#f2f2f2" stroke="#000" stroke-width="1.25" rx="2"/>
+                <text x="40" y="198" font-family="Roboto Condensed, Roboto, sans-serif" font-weight="700" font-size="17" fill="#000">Source repository</text>
+                <text x="40" y="222" font-size="12" fill="#555">working tree or Git ref</text>
+                <text x="40" y="244" font-size="12" fill="#000">source · history · local edits</text>
+                <text x="40" y="262" font-size="11" fill="#555" font-family="Roboto Mono, monospace">v2 · v3 · or both</text>
+              </g>
+
+              <path data-delivery-path="ingest" d="M196 223 H252" fill="none" stroke="#000" stroke-width="2" marker-end="url(#delivery-arrow)"/>
+              <circle data-delivery-packet cx="222" cy="223" r="5" fill="#ffd83a"/>
+              <text x="224" y="208" font-size="11" fill="#555" text-anchor="middle" font-family="Roboto Mono, monospace">ingest</text>
+
+              <g class="delivery-node delivery-node-core">
+                <rect x="254" y="132" width="248" height="182" fill="#fff" stroke="#000" stroke-width="1.25" rx="2"/>
+                <rect x="254" y="132" width="248" height="5" fill="#ffd83a"/>
+                <text x="272" y="169" font-family="Roboto Condensed, Roboto, sans-serif" font-weight="700" font-size="19" fill="#000">CoreStory Core</text>
+                <text x="272" y="193" font-size="12" fill="#555">background ingestion · status · snapshot</text>
+                <text x="272" y="220" font-size="12" fill="#000">graph · files · entities</text>
+                <text x="272" y="242" font-size="12" fill="#000">connections · grounding · line evidence</text>
+                <text x="272" y="266" font-size="11" fill="#555" font-family="Roboto Mono, monospace">.corestory/store.db</text>
+                <text x="272" y="290" font-size="11" fill="#378794">one intelligence snapshot · many surfaces</text>
+              </g>
+
+              <g fill="none" stroke="#000" stroke-width="1.5">
+                <path data-delivery-path="experience" d="M502 172 H566 V106 H606" marker-end="url(#delivery-arrow)"/>
+                <path data-delivery-path="experience" d="M502 223 H606" marker-end="url(#delivery-arrow)"/>
+                <path data-delivery-path="experience" d="M502 274 H566 V340 H606" marker-end="url(#delivery-arrow)"/>
+              </g>
+
+              <g class="delivery-node delivery-node-experience">
+                <rect x="608" y="72" width="248" height="70" fill="#f2f2f2" stroke="#000" stroke-width="1" rx="2"/>
+                <text x="626" y="100" font-family="Roboto Condensed, Roboto, sans-serif" font-weight="700" font-size="17" fill="#000">CoreStory Services</text>
+                <text x="626" y="123" font-size="12" fill="#555">ingest status · project graph · file view</text>
+
+                <rect x="608" y="188" width="248" height="70" fill="#f2f2f2" stroke="#000" stroke-width="1" rx="2"/>
+                <text x="626" y="216" font-family="Roboto Condensed, Roboto, sans-serif" font-weight="700" font-size="17" fill="#000">MCP tools</text>
+                <text x="626" y="239" font-size="12" fill="#555">overview · search · entities · ground</text>
+
+                <rect x="608" y="304" width="248" height="70" fill="#f2f2f2" stroke="#000" stroke-width="1" rx="2"/>
+                <text x="626" y="332" font-family="Roboto Condensed, Roboto, sans-serif" font-weight="700" font-size="17" fill="#000">Grounded chat</text>
+                <text x="626" y="355" font-size="12" fill="#555">answers · file and line citations</text>
+              </g>
+
+              <path data-delivery-path="evidence" d="M734 374 V424 H378 V316" fill="none" stroke="#378794" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#delivery-arrow-teal)"/>
+              <circle data-delivery-packet cx="580" cy="424" r="5" fill="#378794"/>
+              <text x="580" y="447" font-size="11" fill="#378794" text-anchor="middle">grounded results return with source paths and line evidence</text>
+              <text x="24" y="466" font-size="11" fill="#555" font-family="Roboto Mono, monospace">V3 delivery flow · sourced from the current internal plan</text>
+            </svg>
+          </div>
+          <div class="diagram-caption eyebrow-mono"><span>Ingest once</span><span>Explore · query · chat</span></div>
+          <div class="clients" aria-label="Supported clients">
+            <span class="chip" role="presentation">Claude Code</span><span class="chip" role="presentation">Codex</span><span class="chip" role="presentation">Devin</span><span class="chip" role="presentation">Factory</span><span class="chip" role="presentation">Amp</span><span class="chip" role="presentation">GitHub Copilot</span><span class="chip" role="presentation">Cursor</span><span class="chip" role="presentation">JetBrains</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills-workflows" data-surface="skills-workflows" data-section="skills-workflows" data-order="5">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="bar" aria-hidden="true"></span><span class="eyebrow-mono sec-num reveal r1">04 — Skills, workflows, and solutions</span><h2 class="headline-medium reveal r2">Start with the work your agent needs to finish.</h2></div>
+        <p class="lede body-large reveal r3">Browse 26 installable CoreStory skills for everyday delivery, specs and tests, modernization, and diligence. Filter by outcome, then choose hosted or local-first.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="plate"><span class="eyebrow-mono">Everyday delivery</span><h3>Resolve a bug</h3><p class="plate-note">Ground the root cause in code evidence, add a failing test, fix, and verify.</p></article>
+        <article class="plate"><span class="eyebrow-mono">Everyday delivery</span><h3>Implement a feature</h3><p class="plate-note">Map existing capabilities, dependencies, and risks before changing code.</p></article>
+        <article class="plate"><span class="eyebrow-mono">Modernization</span><h3>Modernize a system</h3><p class="plate-note">Assess, extract rules, choose the target, sequence work, and check parity.</p></article>
+        <article class="plate"><span class="eyebrow-mono">Knowledge</span><h3>Extract business rules</h3><p class="plate-note">Find validations, permissions, transitions, and invariants with source citations.</p></article>
+      </div>
+      <div class="skills-cta-row"><div><span class="eyebrow-mono">Add to your agent</span><p>Verified paths for Claude Code, Codex, Gemini CLI, GitHub CLI, and npx skills—with the skills-only and skills + MCP distinction made explicit.</p></div><a class="btn btn-primary" href="skills.html#add-to-agent" data-content-id="v3/skills/install" data-content-type="catalog">Choose your agent</a><a class="btn btn-quiet" href="skills.html" data-content-id="v3/skills" data-content-type="catalog">Explore all skills</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="concepts" data-surface="concepts" data-section="concepts" data-order="5">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="eyebrow-mono sec-num reveal r1">04 — Product concepts</span>
+          <h2 class="headline-medium reveal r2">Four pillars of persistent code intelligence.</h2>
+        </div>
+        <p class="lede body-large reveal r3">A product direction grounded in what CoreStory already does: build a persistent Intelligence Model, qualify its evidence, put it to work through agents, and retain reviewed outcomes without turning stale assumptions into permanent truth.</p>
+      </div>
+      <div class="grid grid-4 concept-teasers">
+        <article class="plate"><span class="eyebrow-mono">01 · Model</span><h3>Ontologies</h3><p class="plate-note">Operational meaning from code structure through architecture, domain, and intent.</p><p class="plate-foot"><a href="ontologies.html" data-content-id="v3/ontologies" data-content-type="product-concept">Explore the concept →</a></p></article>
+        <article class="plate"><span class="eyebrow-mono">02 · Trust</span><h3>Trust Engine</h3><p class="plate-note">Evidence-backed claims with provenance, freshness, authority, confidence, and policy.</p><p class="plate-foot"><a href="trust-engine.html" data-content-id="v3/trust-engine" data-content-type="product-concept">Explore the concept →</a></p></article>
+        <article class="plate"><span class="eyebrow-mono">03 · Act</span><h3>Polymorphic Agent</h3><p class="plate-note">A digital Forward Deployed Engineer that adapts to the mission over shared context.</p><p class="plate-foot"><a href="polymorphic-agent.html" data-content-id="v3/polymorphic-agent" data-content-type="product-concept">Explore the concept →</a> · <a href="vfde.html" data-content-id="v3/vfde" data-content-type="product-concept">Meet the vFDE reference assembly →</a> · <a href="vfde-copilot.html" data-content-id="v3/vfde-copilot" data-content-type="product-concept">GitHub Copilot assembly →</a></p></article>
+        <article class="plate"><span class="eyebrow-mono">04 · Learn</span><h3>Living Intelligence</h3><p class="plate-note">Reviewed outcomes become current, governed, reusable institutional knowledge.</p><p class="plate-foot"><a href="living-intelligence.html" data-content-id="v3/living-intelligence" data-content-type="product-concept">Explore the concept →</a></p></article>
+      </div>
+      <p class="plate-foot"><strong>Proposed learning paths:</strong> <a href="resolution-gain.html" data-content-id="v3/resolution-gain" data-content-type="product-concept">Boost Resolution: test improvements inside your instance</a> · <a href="shared-learning.html" data-content-id="v3/shared-learning" data-content-type="product-concept">Shared Learning: privacy-gated research; sharing default unresolved</a>.</p>
+      <p class="concept-loop eyebrow-mono">Trust → Understand → Act → Learn → Trust</p>
+      <p class="plate-foot"><a href="slack-work-objects.html" data-content-id="v3/slack-work-objects" data-content-type="product-concept">CoreStory × Slack: Work Objects presentation →</a> · Prototype walkthrough with evidence and simulated review.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="block" id="gallery" data-surface="gallery" data-section="gallery" data-order="6">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="eyebrow-mono sec-num reveal r1">05 — Gallery</span>
+          <h2 class="headline-medium reveal r2">Large codebases, already understood.</h2>
+        </div>
+        <p class="lede body-large reveal r3">Every plate is a real open-source repository in the V3 corpus: mainframe COBOL, RPG, PowerBuilder and VB6 beside Chromium, Linux, Kubernetes and VS Code. Customer estates are not shown; the same ingestion runs in production on their COBOL, PowerBuilder, C#, Java and other systems at mega scale. Gold numbers are entities in the Intelligence Model from our own ingest runs. Lines are counted with <span class="mono">tokei</span>, or <span class="mono">cloc</span> where tokei does not know the dialect; module graphs are drawn from the file tree.</p>
+      </div>
+
+      <article class="gallery-spotlight">
+        <div>
+          <span class="eyebrow-mono">Deployment spotlight · Prototype</span>
+          <h3>Plot without workload egress</h3>
+          <p class="plate-note">An Azure proof of concept packages Plot and a local coding model into an immutable VM image. The workload subnet has default outbound disabled, no public IP, NAT, or gateway; network and guest policies deny outbound traffic; Plot and llama.cpp communicate over loopback.</p>
+        </div>
+        <p><a class="btn btn-primary btn-sm" href="air-gapped-plot.html" data-content-id="v3/air-gapped-plot" data-content-type="field-note">Review the architecture, controls, and limits →</a></p>
+      </article>
+
+      <div class="stat-row" id="gallery-stats" aria-live="polite"></div>
+
+      <div class="filters" id="filters">
+        <span class="eyebrow-mono">Language</span>
+        <span id="lang-chips"></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="eyebrow-mono">Size</span>
+        <span id="size-chips"></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="eyebrow-mono">Set</span>
+        <span id="set-chips"></span>
+      </div>
+
+      <p class="eyebrow-mono" id="plate-count" aria-live="polite"></p>
+      <div class="grid grid-3" id="plates"></div>
+    </div>
+  </section>
+</main>
+
+<footer data-surface="footer">
+  <div class="wrap">
+    <span>CoreStory V3 · <a href="https://corestory.ai" data-content-id="corestory/home" data-content-type="website" data-external="corestory">corestory.ai</a> · <a href="install-config.html" data-content-id="v3/install-config" data-content-type="reference">Install &amp; config reference</a></span>
+    <span><a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage" type="button" data-consent-manage>Privacy choices</button></span>
+  </div>
+</footer>
+
+<!--
+  Consent surface. analytics-consent.js requires all four hooks:
+  [data-analytics-consent], [data-consent-accept], [data-consent-reject], and a
+  persistent [data-consent-manage] so a choice can be changed or withdrawn.
+  Remove any one of them and analytics never load at all — deliberately
+  fail-closed rather than falling back to loading without consent.
+-->
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <div class="wrap">
+    <p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you
+    choose. No session replay, advertising, or raw form values. See our
+    <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a>.</p>
+    <div class="privacy-actions">
+      <button class="btn btn-primary btn-sm" type="button" data-consent-accept>Accept analytics</button>
+      <button class="btn btn-quiet btn-sm" type="button" data-consent-reject>Reject</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EXPLORERS = window.V3_EXPLORERS || {};
+  var DATA = (Array.isArray(window.V3_GALLERY) ? window.V3_GALLERY : []).map(function (repo) {
+    var explorer = EXPLORERS[repo.id] || {};
+    var explorerReady = explorer.state === 'operational' || explorer.deployment_ready === true;
+    repo.explorer_state = explorer.state || 'unavailable';
+    repo.explorer_visibility = explorer.visibility || null;
+    repo.explorer_url = explorerReady && explorer.origin ? explorer.origin + '/app' : null;
+    repo.explorer_snapshot = explorer.snapshot || null;
+    if (repo.explorer_snapshot && repo.explorer_snapshot.entity_count) repo.entities = repo.explorer_snapshot.entity_count;
+    return repo;
+  });
+  function track(event, props) {
+    if (window.V3Analytics && typeof window.V3Analytics.capture === 'function') window.V3Analytics.capture(event, props || {});
+  }
+  function fmt(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+    return String(n);
+  }
+  // Deterministic PRNG so a repository always draws the same graph.
+  function rng(seed) {
+    var s = 0; for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0;
+    return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  // Layout: clusters are top-level directories, placed on a jittered ring; node count scales with sqrt(files).
+  function buildGraph(repo, W, H, budget) {
+    var r = rng(repo.id), tops = (repo.tops || []).slice(0, 10);
+    if (!tops.length) tops = [{ name: 'src', files: 100 }];
+    var weight = function (t) { return Math.pow(Math.max(1, t.files), 0.42); };
+    var total = tops.reduce(function (a, t) { return a + weight(t); }, 0);
+    var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.38, nodes = [], edges = [], hubs = [];
+    tops.forEach(function (t, k) {
+      var share = Math.min(0.3, weight(t) / total);
+      var ang = (k / tops.length) * Math.PI * 2 + (r() - 0.5) * 0.35;
+      var dist = R * (0.6 + r() * 0.45);
+      var hx = cx + Math.cos(ang) * dist, hy = cy + Math.sin(ang) * dist;
+      var hub = { x: hx, y: hy, r: 2.6, hub: true, c: k, label: t.name.length > 14 ? t.name.slice(0, 13) + '…' : t.name };
+      hubs.push(nodes.push(hub) - 1);
+      var count = Math.max(5, Math.round(budget * share)), spread = Math.min(W, H) * (0.06 + 0.36 * share);
+      for (var i = 0; i < count; i++) {
+        var a = r() * Math.PI * 2, d = Math.sqrt(r()) * spread;
+        var n = { x: hx + Math.cos(a) * d, y: hy + Math.sin(a) * d, r: r() < 0.12 ? 1.6 : 1.05, c: k, cool: r() < 0.06 };
+        var idx = nodes.push(n) - 1;
+        edges.push([hubs[k], idx, false, k]);
+        if (i > 1 && r() < 0.35) edges.push([idx, idx - 1 - Math.floor(r() * Math.min(i, 3)), false, k]);
+      }
+    });
+    for (var h = 0; h < hubs.length; h++) {
+      var links = 1 + (r() < 0.5 ? 1 : 0);
+      for (var q = 0; q < links; q++) { var o = Math.floor(r() * hubs.length); if (o !== h) edges.push([hubs[h], hubs[o], true, h]); }
+    }
+    return { nodes: nodes, edges: edges, clusters: tops.length };
+  }
+  function renderGraph(svg, repo, budget, labels) {
+    var vb = svg.viewBox.baseVal, W = vb.width || 600, H = vb.height || 600;
+    var g = buildGraph(repo, W, H, budget), NS = 'http://www.w3.org/2000/svg';
+    var eg = document.createElementNS(NS, 'g'), ng = document.createElementNS(NS, 'g');
+    var step = 900 / Math.max(1, g.clusters); // whole sequence completes in about 1.3s
+    g.edges.forEach(function (e) {
+      var a = g.nodes[e[0]], b = g.nodes[e[1]], l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', a.x.toFixed(1)); l.setAttribute('y1', a.y.toFixed(1)); l.setAttribute('x2', b.x.toFixed(1)); l.setAttribute('y2', b.y.toFixed(1));
+      if (e[2]) l.setAttribute('class', 'hub');
+      var len = Math.hypot(b.x - a.x, b.y - a.y);
+      l.style.setProperty('--len', len.toFixed(1)); l.style.setProperty('--delay', Math.round(e[3] * step) + 'ms');
+      eg.appendChild(l);
+    });
+    g.nodes.forEach(function (n) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', n.x.toFixed(1)); c.setAttribute('cy', n.y.toFixed(1)); c.setAttribute('r', n.r);
+      if (n.hub) c.setAttribute('class', 'hub'); else if (n.cool) c.setAttribute('class', 'cool');
+      c.style.setProperty('--delay', Math.round(n.c * step + 120) + 'ms');
+      ng.appendChild(c);
+      if (labels && n.hub) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', (n.x + 7).toFixed(1)); t.setAttribute('y', (n.y + 3).toFixed(1));
+        t.textContent = n.label; t.style.setProperty('--delay', Math.round(n.c * step + 240) + 'ms');
+        ng.appendChild(t);
+      }
+    });
+    svg.appendChild(eg); svg.appendChild(ng);
+  }
+
+  // Hero: the largest repository draws itself in, then rotates slowly on large screens.
+  var hero = document.getElementById('hero-graph');
+  if (hero) {
+    var featured = DATA.filter(function (r) { return r.entities && r.tops.length >= 6; })[0] || DATA[0] || { id: 'v3', tops: [] };
+    renderGraph(hero, featured, 380, true);
+    var lbl = document.getElementById('hero-graph-label');
+    if (lbl && DATA[0]) lbl.textContent = featured.name + ' · ' + (featured.entities ? fmt(featured.entities) + ' entities · ' : '') + fmt(featured.loc) + ' lines';
+    if (REDUCED) hero.classList.add('drawn');
+    else requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('drawn'); }); });
+  }
+
+  // Why carousel: readable controls plus a slow, reduced-motion-safe rotation.
+  var whySlides = Array.prototype.slice.call(document.querySelectorAll('[data-why-slide]'));
+  var whyControls = Array.prototype.slice.call(document.querySelectorAll('[data-why-control]'));
+  var whyHeadline = document.querySelector('[data-why-headline]');
+  var whyIndex = 0, whyTimer = null;
+  function showWhy(index) {
+    whyIndex = index;
+    whySlides.forEach(function (slide, i) { slide.hidden = i !== index; slide.classList.toggle('is-active', i === index); });
+    whyControls.forEach(function (control, i) { control.setAttribute('aria-pressed', String(i === index)); });
+    var slide = whySlides[index], headline = whyHeadline;
+    if (headline && slide) headline.textContent = slide.getAttribute('data-why-title');
+  }
+  function startWhy() {
+    if (!REDUCED && whySlides.length > 1) whyTimer = window.setInterval(function () { showWhy((whyIndex + 1) % whySlides.length); }, 6500);
+  }
+  whyControls.forEach(function (control) {
+    control.addEventListener('click', function () {
+      if (whyTimer) window.clearInterval(whyTimer);
+      showWhy(Number(control.getAttribute('data-why-control')));
+      startWhy();
+    });
+  });
+  startWhy();
+
+  // Section reveal + section_reached (once per section).
+  var seen = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        var id = en.target.getAttribute('data-section');
+        if (id && !seen[id]) { seen[id] = true; track('v3_section_reached', { section_id: id, section_order: Number(en.target.getAttribute('data-order')) }); }
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-section]'), function (s) { io.observe(s); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-section]'), function (s) { s.classList.add('in'); });
+  }
+
+  // Copy buttons.
+  Array.prototype.forEach.call(document.querySelectorAll('.cmd .copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentNode, text = '';
+      Array.prototype.forEach.call(pre.childNodes, function (n) {
+        if (n === btn || (n.classList && n.classList.contains('p'))) return;
+        text += n.textContent;
+      });
+      var done = function () { btn.classList.add('done'); setTimeout(function () { btn.classList.remove('done'); }, 1200); track('v3_install_command_copied', { platform: pre.getAttribute('data-platform') || 'unknown' }); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.trim()).then(done, done); else done();
+    });
+  });
+
+  // Gallery.
+  var LANG_COLORS = ['var(--cornflower)', 'var(--teal)', 'var(--amber)', 'var(--mint)', 'var(--carnation)', 'var(--mid-gray)'];
+  var langColor = {}; (function () { var order = {}; DATA.forEach(function (r) { r.languages.forEach(function (l) { order[l.name] = (order[l.name] || 0) + l.loc; }); }); Object.keys(order).sort(function (a, b) { return order[b] - order[a]; }).forEach(function (n, i) { langColor[n] = LANG_COLORS[Math.min(i, LANG_COLORS.length - 1)]; }); })();
+  var SIZES = ['<100k', '100k–1M', '1M–10M', '10M+'];
+  var REQUIRED_LANGUAGES = ['COBOL'];
+  var SETS = [['legacy', 'Legacy'], ['ingested', 'Ingested'], ['macro-scale', 'Macro scale'], ['large-oss', 'Large OSS'], ['infra', 'Infrastructure']];
+  var state = { language: null, size: null, set: null };
+  var plates = document.getElementById('plates'), statsEl = document.getElementById('gallery-stats');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function plateHTML(r) {
+    var total = r.languages.reduce(function (a, l) { return a + l.loc; }, 0) || 1;
+    var bar = r.languages.map(function (l) { return '<span data-w="' + (100 * l.loc / total).toFixed(1) + '" data-c="' + (langColor[l.name] || LANG_COLORS[5]) + '" title="' + esc(l.name) + '"></span>'; }).join('');
+    var key = r.languages.slice(0, 3).map(function (l) { return '<li><i data-c="' + (langColor[l.name] || LANG_COLORS[5]) + '"></i>' + esc(l.name) + '</li>'; }).join('');
+    var tops = r.tops.map(function (t) { return '<li><b>' + esc(t.name) + '/</b><span>' + fmt(t.files) + '</span></li>'; }).join('');
+    var provenance = r.explorer_snapshot
+      ? '<span class="snapshot-provenance">Snapshot · ' + fmt(r.explorer_snapshot.entity_count) + ' entities · ' + esc(r.explorer_snapshot.provenance) + '</span>'
+      : '';
+    var explorer = r.explorer_url
+      ? '<a class="btn btn-primary btn-sm explorer-link" href="' + esc(r.explorer_url) + '" data-content-id="v3/explorer/' + esc(r.id) + '" data-content-type="explorer">Open Explorer</a><span class="explorer-state">Employee sign-in required</span>'
+      : (r.explorer_state === 'source-selected'
+        ? '<span class="explorer-state">Public-source example · ingestion pending</span>'
+        : '');
+    return '<article class="plate repo" data-repo="' + esc(r.id) + '">' +
+      '<span class="eyebrow-mono">' + esc(r.lang) + (r.legacy ? ' · legacy' : '') + ' · ' + fmt(r.files) + ' files</span>' +
+      '<div><h3>' + esc(r.name) + '</h3>' + (r.blurb ? '<p class="plate-note">' + esc(r.blurb) + '</p>' : '') + '</div>' +
+      '<svg class="mini graph" viewBox="0 0 300 200" role="img" aria-label="Module graph of ' + esc(r.name) + '"></svg>' +
+      (r.entities ? '<div class="repo-stat"><div><span class="stat">' + fmt(r.entities) + '</span><span class="label">entities in the Intelligence Model · ' + fmt(r.loc) + ' lines</span></div><ul class="langkey">' + key + '</ul></div>'
+                  : '<div class="repo-stat"><div><span class="stat plain">' + fmt(r.loc) + '</span><span class="label">lines of code</span></div><ul class="langkey">' + key + '</ul></div>') +
+      '<div class="langbar" aria-hidden="true">' + bar + '</div>' +
+      '<div class="plate-foot">' + provenance + explorer + '<button class="modules" type="button" aria-expanded="false">Modules · ' + r.tops.length + '</button><ul class="tops">' + tops + '</ul></div>' +
+      '</article>';
+  }
+  function addPlateHTML() {
+    return '<article class="plate add">' +
+      '<span class="eyebrow-mono">Your repository</span>' +
+      '<h3>Add yours to the gallery</h3>' +
+      '<ol><li>Install the binary and ingest the repository.</li><li>Run <span class="mono">corestory web</span> and check the module graph and coverage.</li><li>Tell us about it. We ingest it on our side and publish the plate.</li></ol>' +
+      '<p class="plate-foot"><a class="btn btn-primary btn-sm" data-cta-location="gallery-add" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Request a gallery slot</a></p>' +
+      '</article>';
+  }
+  function visible() {
+    return DATA.filter(function (r) {
+      var setOk = !state.set || (state.set === 'legacy' ? r.legacy : state.set === 'ingested' ? !!r.entities : r.suite === state.set);
+      return (!state.language || r.lang === state.language) && (!state.size || r.size === state.size) && setOk;
+    });
+  }
+  function renderStats() {
+    var rows = DATA, loc = rows.reduce(function (a, r) { return a + r.loc; }, 0), files = rows.reduce(function (a, r) { return a + r.files; }, 0);
+    var langs = {}; rows.forEach(function (r) { r.languages.forEach(function (l) { langs[l.name] = 1; }); });
+    var ents = rows.reduce(function (a, r) { return a + (r.entities || 0); }, 0), ingested = rows.filter(function (r) { return r.entities; }).length;
+    statsEl.innerHTML = '<div><span class="stat gold">' + fmt(ents) + '</span><span class="label">entities across ' + ingested + ' ingested repos</span></div>' +
+      '<div><span class="stat">' + rows.length + '</span><span class="label">repositories</span></div>' +
+      '<div><span class="stat">' + fmt(loc) + '</span><span class="label">lines of code</span></div>' +
+      '<div><span class="stat">' + Object.keys(langs).length + '</span><span class="label">languages</span></div>';
+  }
+  function renderPlates() {
+    var rows = visible();
+    var pc = document.getElementById('plate-count'); if (pc) pc.textContent = 'Showing ' + rows.length + ' of ' + DATA.length + ' repositories';
+    plates.innerHTML = (rows.length ? rows.map(plateHTML).join('') : '<div class="empty">No repository matches that filter yet.</div>') + addPlateHTML();
+    Array.prototype.forEach.call(plates.querySelectorAll('[data-c]'), function (el) {
+      el.style.background = el.getAttribute('data-c');
+      if (el.hasAttribute('data-w')) el.style.width = el.getAttribute('data-w') + '%';
+    });
+    Array.prototype.forEach.call(plates.querySelectorAll('.repo'), function (el) {
+      var repo = DATA.filter(function (r) { return r.id === el.getAttribute('data-repo'); })[0];
+      var svg = el.querySelector('svg.mini');
+      if (repo && svg) { renderGraph(svg, repo, 70, false); svg.classList.remove('animate'); }
+      var btn = el.querySelector('.modules'), list = el.querySelector('.tops');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open)); list.classList.toggle('open', open);
+        if (open) track('v3_gallery_plate_opened', { repo_id: repo ? repo.id : 'unknown' });
+      });
+    });
+  }
+  function chip(label, kind, value) {
+    value = value || label;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label;
+    b.setAttribute('aria-pressed', String(state[kind] === value));
+    b.addEventListener('click', function () {
+      state[kind] = state[kind] === value ? null : value;
+      renderFilters(); renderPlates();
+      if (state[kind]) track('v3_gallery_filtered', { filter_kind: kind, filter_value: value });
+    });
+    return b;
+  }
+  function renderFilters() {
+    var lc = document.getElementById('lang-chips'), sc = document.getElementById('size-chips');
+    lc.innerHTML = ''; sc.innerHTML = '';
+    var langs = {}; DATA.forEach(function (r) { langs[r.lang] = (langs[r.lang] || 0) + r.loc; });
+    var ranked = Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; });
+    var required = REQUIRED_LANGUAGES.filter(function (l) { return Object.prototype.hasOwnProperty.call(langs, l); });
+    required.concat(ranked.filter(function (l) { return required.indexOf(l) < 0; }).slice(0, 13)).forEach(function (l) { lc.appendChild(chip(l, 'language')); });
+    SIZES.forEach(function (s) { if (DATA.some(function (r) { return r.size === s; })) sc.appendChild(chip(s, 'size')); });
+    var tc = document.getElementById('set-chips'); tc.innerHTML = '';
+    SETS.forEach(function (t) { tc.appendChild(chip(t[1], 'set', t[0])); });
+  }
+  if (plates) {
+    if (!DATA.length) { statsEl.innerHTML = ''; document.getElementById('filters').hidden = true; plates.innerHTML = '<div class="empty">Gallery data is generated by scripts/build-gallery-data.py.</div>' + addPlateHTML(); }
+    else { renderStats(); renderFilters(); renderPlates(); }
+  }
+})();
+</script>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

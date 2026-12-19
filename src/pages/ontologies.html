@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ontologies | CoreStory V3</title><meta name="description" content="Software structure is only half the story. Explore SAO for software systems, SpecSpec for requirements and evidence, and the optional bridge connecting them.">
+<link rel="canonical" href="https://v3.corestory.ai/ontologies"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreStory"><meta property="og:title" content="Ontologies | CoreStory V3"><meta property="og:description" content="Software structure is only half the story. Two complementary ontologies connect software models with requirements, claims, and evidence."><meta property="og:url" content="https://v3.corestory.ai/ontologies"><meta property="og:image" content="https://v3.corestory.ai/assets/v3-ontologies-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-ontologies-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';"><link rel="stylesheet" href="assets/brand/dist/tokens.css"><link rel="stylesheet" href="assets/brand/design-system/components/bundle.css"><link rel="stylesheet" href="assets/brand/type-bindings.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="issue-intake.css"><link rel="stylesheet" href="concepts.css"><link rel="stylesheet" href="ontologies.css"><script src="assets/brand/vendor/react.production.min.js" defer></script><script src="assets/brand/design-system/components/bundle.js" defer></script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'ontologies'};</script><script src="analytics-config.js"></script><script src="analytics-consent.js" defer></script>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner"><div class="wrap"><a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a><nav class="label" aria-label="Main navigation"><a href="index.html" data-cta-location="concept-header">V3 home</a><a href="install-config.html">Reference</a><button class="privacy-manage" type="button" data-issue-open>Find an issue?</button></nav></div></header>
+<main id="main" class="concept-main ontology-main">
+
+  <section class="concept-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow code">Product concept · Pillar 01</p>
+        <span class="dynamic-bar" aria-hidden="true"></span>
+        <h1>Ontologies</h1>
+        <p class="ontology-lead">Software structure is only half the story.</p>
+        <p class="subtitle">Operational meaning for the software estate means separating what software is, what it should do, and what evidence supports a statement about it. CoreStory’s two complementary ontologies give each a place.</p>
+        <div class="actions">
+          <a class="cs-btn cs-btn-md cs-btn-primary" href="#worked-example">Follow one requirement</a>
+          <a class="cs-btn cs-btn-md cs-btn-quiet" href="#get-started">Get the ontologies</a>
+        </div>
+        <nav class="pillar-nav" aria-label="Four pillars">
+          <a href="ontologies.html" aria-current="page">Ontologies</a>
+          <a href="trust-engine.html">Trust Engine</a>
+          <a href="polymorphic-agent.html">Polymorphic Agent</a>
+          <a href="living-intelligence.html">Living Intelligence</a>
+        </nav>
+      </div>
+      <div class="concept-panel ontology-overview" aria-label="Two ontologies with an optional bridge">
+        <div>
+          <h2>SAO</h2>
+          <p>Model the software.</p>
+          <p class="ontology-terms">Systems · domains · callables · operations</p>
+          <span class="status">3.0.0 candidate · unreleased</span>
+        </div>
+        <p class="ontology-bridge-label">Optional bridge · explicit, typed links</p>
+        <div>
+          <h2>SpecSpec</h2>
+          <p>Model what is said about it.</p>
+          <p class="ontology-terms">Requirements · claims · decisions · evidence</p>
+          <span class="status">0.1.0 draft</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept-section" id="two-ontologies">
+    <div class="wrap">
+      <h2 class="headline-section">Two questions. Two distinct models.</h2>
+      <p class="subtitle">An ontology defines named concepts and relationships so people and tools can exchange a model without inventing a new vocabulary for every project.</p>
+      <div class="status-grid">
+        <article class="status-card" id="sao-model">
+          <h3>SAO — Systems Abstraction Ontology</h3>
+          <p><strong>What is the software, and how is it organized?</strong> SAO models structure, behavior, domain concepts, and operating context across libraries, services, batch programs, and applications.</p>
+          <p>A <code>CallableUnit</code> can represent a method or a COBOL paragraph. A <code>BoundedContext</code> identifies a domain boundary. Neither is a statement that a business requirement has been met.</p>
+          <p class="ontology-namespace">Namespace: <code>https://ontologies.corestory.ai/sao/</code></p>
+          <p><a href="https://github.com/corestory-oss/ontologies/blob/main/docs/sao/README.md">Read the SAO overview</a></p>
+        </article>
+        <article class="status-card direction" id="specspec-model">
+          <h3>SpecSpec — Specification &amp; Evidence Ontology</h3>
+          <p><strong>What should happen, what is claimed, and on what basis?</strong> SpecSpec models requirements, scenarios, decisions, claims, source evidence, and scoped verification results.</p>
+          <p>A <code>Requirement</code> is a normative obligation. A general <code>Claim</code> may be descriptive, normative, or hypothetical. Requirements inherit claim-level provenance but remain distinct from statements that software implements them.</p>
+          <p class="ontology-namespace">Namespace: <code>https://ontologies.corestory.ai/specspec/</code></p>
+          <p><a href="https://github.com/corestory-oss/ontologies/blob/main/docs/specspec/model.md">Read the SpecSpec model and boundaries</a></p>
+        </article>
+      </div>
+      <p class="note-muted">Both are authored in Turtle: RDF/RDFS vocabulary, SHACL validation, and optional OWL supplements. Their namespaces and versions remain separate; neither follows the shared tooling version. Core SpecSpec works without SAO.</p>
+      <p class="loop">Trust → Understand → Act → Learn → Trust</p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="sao-scope">
+    <div class="wrap">
+      <h2 class="headline-section">A scope map for the software estate.</h2>
+      <p class="subtitle">These six lenses organize SAO’s vocabulary for a reader. They are not extraction stages or guarantees of coverage in any particular graph.</p>
+      <div class="layers-grid">
+        <article class="status-card">
+          <h3 class="layer-label">Business intent</h3>
+          <p class="layer-desc"><code>Capability</code>, <code>Feature</code>, <code>Actor</code>, <code>Workflow</code>, <code>Rule</code> — purposes, participants, and business behavior.</p>
+        </article>
+        <article class="status-card">
+          <h3 class="layer-label">Domain model</h3>
+          <p class="layer-desc"><code>Aggregate</code>, <code>DomainEntity</code>, <code>ValueObject</code>, <code>Lifecycle</code> — business concepts, boundaries, and state changes.</p>
+        </article>
+        <article class="status-card">
+          <h3 class="layer-label">Architecture</h3>
+          <p class="layer-desc"><code>System</code>, <code>BoundedContext</code>, <code>Module</code>, <code>Component</code>, <code>Service</code> — how software is organized.</p>
+        </article>
+        <article class="status-card">
+          <h3 class="layer-label">Code structure</h3>
+          <p class="layer-desc"><code>CodeContainer</code>, <code>EncapsulationUnit</code>, <code>CallableUnit</code>, <code>DataStructure</code> — code identities across languages and paradigms.</p>
+        </article>
+        <article class="status-card">
+          <h3 class="layer-label">Runtime &amp; ops</h3>
+          <p class="layer-desc"><code>Deployment</code>, <code>Environment</code>, <code>Infrastructure</code>, <code>Metric</code>, <code>Trace</code> — operating context and observability concepts.</p>
+        </article>
+        <article class="status-card">
+          <h3 class="layer-label">Cross-cutting</h3>
+          <p class="layer-desc"><code>Identity</code>, <code>Role</code>, <code>Policy</code>, <code>TestSuite</code>, <code>KnowledgeArtifact</code> — concerns that span the system.</p>
+        </article>
+      </div>
+      <p class="note-muted-block">The repository provides an ontology, validation tooling, and an extraction playbook—not a codebase extractor. A vocabulary can describe an entity without proving it was extracted accurately, observed at runtime, or connected to adequate evidence.</p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="optional-bridge">
+    <div class="wrap">
+      <h2 class="headline-section">Connect the models. Keep the meanings separate.</h2>
+      <p class="subtitle">The optional SpecSpec–SAO bridge has three named link classes. A link records a particular relationship; it does not make a document, requirement, and software entity the same thing.</p>
+      <dl class="ontology-relations">
+        <div>
+          <dt><code>SoftwareSubjectLink</code></dt>
+          <dd>Relates a SpecSpec knowledge item (<code>SpecElement</code>) to an SAO <code>NamedEntity</code> it discusses. Mentioning software does not establish implementation.</dd>
+        </div>
+        <div>
+          <dt><code>RequirementImplementationLink</code></dt>
+          <dd>Relates a <code>Requirement</code> to an SAO <code>CallableUnit</code>, with a descriptive <code>basis_claim</code>. It records an implementation assertion, not automatic acceptance.</dd>
+        </div>
+        <div>
+          <dt><code>VerificationTestLink</code></dt>
+          <dd>Relates a <code>VerificationResult</code> to an SAO <code>TestCase</code>. A test definition and its recorded outcome remain separate.</dd>
+        </div>
+      </dl>
+      <p class="note-muted-block">Integration explicitly loads both vocabularies and the bridge; there are no automatic network imports. The bridge is not an all-to-all equivalence map. <a href="https://github.com/corestory-oss/ontologies/tree/main/ontologies/specspec/bridges/sao">Inspect its vocabulary and endpoint constraints</a>.</p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="worked-example">
+    <div class="wrap">
+      <h2 class="headline-section">One overdraft rule. An inspectable evidence chain.</h2>
+      <p class="subtitle">The repository’s synthetic modernization example separates a supplied obligation from observations of COBOL and Java excerpts. It is not customer evidence or an executed modernization.</p>
+      <div class="status-grid ontology-example-intro">
+        <article class="status-card">
+          <h3>The obligation</h3>
+          <p>“The replacement shall reject withdrawals exceeding the available balance without reducing that balance.”</p>
+          <p><code>Requirement</code> · <code>statement_mode: normative</code> · <code>origin: supplied</code></p>
+        </article>
+        <article class="status-card">
+          <h3>The observation</h3>
+          <p>“In this excerpt, an amount exceeding the balance throws before returning an updated balance.”</p>
+          <p><code>Claim</code> · <code>statement_mode: descriptive</code> · <code>origin: observed</code> · <code>review_status: unreviewed</code></p>
+        </article>
+      </div>
+
+      <figure class="ontology-trace" aria-labelledby="trace-title">
+        <figcaption id="trace-title">The implementation link points to three distinct nodes.</figcaption>
+        <p class="ontology-link-root"><code>RequirementImplementationLink</code><br><span>Proposed Java grounding</span></p>
+        <dl class="ontology-targets">
+          <div data-edge="requirement">
+            <dt><code>specsao:requirement</code> →</dt>
+            <dd><strong>Requirement</strong><span>Preserve rejection of excessive withdrawal</span></dd>
+          </div>
+          <div data-edge="callable">
+            <dt><code>specsao:callable</code> →</dt>
+            <dd><strong>CallableUnit</strong><span><code>Account.withdraw</code></span></dd>
+          </div>
+          <div data-edge="basis_claim">
+            <dt><code>specsao:basis_claim</code> →</dt>
+            <dd><strong>Claim</strong><span>Java rejection behavior</span></dd>
+          </div>
+        </dl>
+        <p class="ontology-trace-note">Follow the basis claim to its offered evidence:</p>
+        <ol class="ontology-evidence-chain">
+          <li><strong>Claim</strong><span>Java rejection behavior</span><code>spec:supporting_anchors →</code></li>
+          <li><strong>EvidenceAnchor</strong><span><code>Account.java:5–8</code></span><code>spec:snapshot →</code></li>
+          <li><strong>SourceSnapshot</strong><span>Modern fixture source</span><span>Content-digest revision</span></li>
+        </ol>
+      </figure>
+      <p class="note-muted-block">The requirement and callable are endpoints of the link, not interchangeable nodes. The supplied requirement separately cites the legacy behavior through <code>spec:derived_from_claims</code>. A filename alone is not enough: each anchor locates a region within an identified source snapshot.</p>
+
+      <aside class="ontology-check" aria-labelledby="check-title">
+        <h3 id="check-title">Behavioral comparison: <code>not_run</code></h3>
+        <p>The acceptance criterion calls for a 150.00 withdrawal against a 100.00 balance to be rejected without reducing that balance. The <code>VerificationResult</code> records a planned check of the requirement against the modern snapshot—not a pass.</p>
+        <p>No source program is executed by the ontology validator. Matching the guard does not establish whole-program equivalence across input domains, numeric precision, side effects, or transaction behavior.</p>
+      </aside>
+      <p class="ontology-source-links"><a href="https://github.com/corestory-oss/ontologies/blob/main/examples/specspec/modernization/README.md">Read the example</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/examples/specspec/modernization/graph.ttl">Inspect the claims and evidence</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/examples/specspec/modernization/sao-links.ttl">Inspect the implementation link</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/examples/ecosystem/software.ttl">Inspect the SAO callable</a></p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="validation-boundary">
+    <div class="wrap">
+      <h2 class="headline-section">Validation checks the graph. It does not establish truth.</h2>
+      <div class="concept-grid">
+        <article class="concept-card">
+          <h3>Structure is checkable</h3>
+          <p>SHACL checks required fields, cardinality, allowed values, and typed references. SpecSpec also uses SHACL-SPARQL for graph rules, so a Core-only SHACL processor cannot run the full profile.</p>
+        </article>
+        <article class="concept-card">
+          <h3>Evidence still needs judgment</h3>
+          <p>Origin, review, and confidence are separate. An <code>observed</code> tag or supporting link does not prove a claim. Local fixture checks can verify digests and line bounds; general validation cannot establish that an external source revision is truly immutable.</p>
+        </article>
+        <article class="concept-card">
+          <h3>Reasoning is a separate layer</h3>
+          <p>OWL supplements are optional. SHACL validation does not materialize OWL inferences. Neither layer proves runtime behavior, evidence adequacy, or behavioral equivalence.</p>
+        </article>
+      </div>
+      <p class="note-muted">SpecSpec records a current review disposition, not a full append-only review history. <code>SpecificationArtifact</code> and <code>ArtifactFragment</code> represent documents and their sections; Markdown is a possible view, not the ontology’s required format. The draft does not implement importers, renderers, a modernization engine, or an automatic regeneration policy.</p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="get-started">
+    <div class="wrap">
+      <h2 class="headline-section">Choose the layers you need.</h2>
+      <p class="subtitle">Start with the repository source. Vocabulary, validation, and reasoning ship as separate Turtle files; load them deliberately. The bridge distributions contain only the bridge, not either core ontology.</p>
+      <p class="note-muted-block" id="repository-access">Repository access: this GitHub repository is currently private; anonymous requests return 404. Public access must be confirmed before launch; the source and download links below require approved repository access.</p>
+      <div class="concept-grid ontology-downloads">
+        <article class="concept-card">
+          <h3>Model software with SAO</h3>
+          <p>Use the vocabulary for software identities and relationships; add shapes to validate instances.</p>
+          <ul>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/sao.ttl">SAO vocabulary · Turtle</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/sao.shacl.ttl">SAO SHACL shapes</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/sao.owl.ttl">SAO optional OWL</a></li>
+          </ul>
+        </article>
+        <article class="concept-card">
+          <h3>Model knowledge with SpecSpec</h3>
+          <p>Use requirements, claims, and evidence independently of a software graph.</p>
+          <ul>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec.ttl">SpecSpec vocabulary · Turtle</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec.shacl.ttl">SpecSpec SHACL shapes</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec.owl.ttl">SpecSpec optional OWL</a></li>
+          </ul>
+        </article>
+        <article class="concept-card">
+          <h3>Connect them with the bridge</h3>
+          <p>Load alongside both vocabularies. For full composition validation, use both core shape sets and the bridge shapes.</p>
+          <ul>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec-sao.ttl">Bridge vocabulary · Turtle</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec-sao.shacl.ttl">Bridge SHACL shapes</a></li>
+            <li><a href="https://raw.githubusercontent.com/corestory-oss/ontologies/main/dist/specspec-sao.owl.ttl">Bridge optional OWL</a></li>
+          </ul>
+        </article>
+      </div>
+      <h3>Try the synthetic graph locally</h3>
+      <p>With Git and Nix installed, clone the repository and validate the combined example:</p>
+      <pre tabindex="0" aria-label="Clone and validate the synthetic ecosystem example"><code>git clone https://github.com/corestory-oss/ontologies.git
+cd ontologies
+nix develop -c python scripts/validate_rdf.py --ontology ecosystem</code></pre>
+      <p class="note-muted-block">This checks both SHACL profiles, bridge constraints, and local fixture integrity. It does not execute the COBOL or Java excerpts. See the <a href="https://github.com/corestory-oss/ontologies#build-check-and-preview">build and validation guide</a> for setup and the independent <code>sao</code> and <code>specspec</code> profiles.</p>
+      <p class="ontology-source-links"><a href="https://github.com/corestory-oss/ontologies">Explore the repository</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/ontologies/catalog.json">Check versions and distribution paths</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/CONTRIBUTING.md">Contribute a model or correction</a> · <a href="https://github.com/corestory-oss/ontologies/blob/main/LICENSE">Apache License 2.0</a></p>
+      <p class="note-muted-block">Reviewed against <a href="https://github.com/corestory-oss/ontologies/tree/2372cac861471abd72740635a9aebbb7d704ff02">source revision <code>2372cac</code></a>. The links above track <code>main</code>; pin a repository revision for reproducible use. Namespace IRIs identify terms, not a promise that a hosted documentation or download route is live.</p>
+    </div>
+  </section>
+
+  <section class="concept-section" id="maturity">
+    <div class="wrap">
+      <h2 class="headline-section">An open foundation. Explicit boundaries.</h2>
+      <div class="status-grid">
+        <article class="status-card">
+          <h3>Current foundation</h3>
+          <p>SAO 3.0.0 candidate and SpecSpec 0.1.0 draft have inspectable Turtle sources, validation tooling, optional integration, and synthetic examples. These artifacts establish the model—not product deployment, extraction accuracy, or customer outcomes.</p>
+        </article>
+        <article class="status-card direction">
+          <h3>Direction</h3>
+          <p>Connect software understanding, supplied intent, and scoped verification without collapsing them into one claim. Bridge coverage, representation adapters, and provenance and review policies remain stabilization work.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap"><span>CoreStory V3 · <a href="index.html">Home</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span></div></footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden><div class="wrap"><p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose.</p><div class="privacy-actions"><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button></div></div></section><script src="issue-intake.js" defer></script></body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search MCP — Subscription Model | CoreStory V3</title>
+<meta name="description" content="A candidate subscription business model for governed search delivered to AI agents through MCP.">
+<link rel="canonical" href="https://v3.corestory.ai/search-mcp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="Search MCP — Subscription Model">
+<meta property="og:description" content="Price the governed search capability, not the protocol.">
+<meta property="og:url" content="https://v3.corestory.ai/search-mcp">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-search-mcp-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search MCP — Subscription Model">
+<meta name="twitter:description" content="Price the governed search capability, not the protocol.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-search-mcp-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'search-mcp'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner"><div class="wrap">
+<a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a>
+<nav class="label" aria-label="Main navigation"><a href="index.html">V3 home</a><a href="install-config.html">Install &amp; Config</a></nav>
+</div></header>
+
+<main id="main" data-surface="hero"><div class="wrap">
+<p class="eyebrow code">Business model hypothesis</p>
+<h1 class="headline-medium">MCP is distribution, not the product.</h1>
+<p class="subtitle body-large">Sell a trusted search capability to agent teams: retrieval quality, proprietary and private sources, cited evidence, governance, predictable spend, and operational reliability.</p>
+
+<nav class="toc cs-card" aria-label="Page contents">
+<h2 class="callout">Decision in one minute</h2>
+<ul>
+<li>One remote endpoint across MCP-compatible agents.</li>
+<li>Meter search operations, not tokens or raw MCP calls.</li>
+<li>Use free, $29 Pro, $99 Team, and annual Enterprise tiers.</li>
+<li>Validate willingness to pay with a six-week pricing experiment.</li>
+</ul>
+</nav>
+
+<h2 class="headline-section">Who it is for</h2>
+<p>Teams shipping coding, research, support, sales, or internal knowledge agents. The first wedge is developers who need one reliable search endpoint across their preferred agent clients. The expansion path is organizational control: approved sources, per-user authorization, audit history, private connectors, retention policy, and service guarantees.</p>
+
+<h2 class="headline-section">Product</h2>
+<p>One governed Search MCP endpoint providing public web, documentation, repository, news, and approved private-source retrieval.</p>
+<ul>
+<li>Search, retrieve, cited-answer, and monitor tools.</li>
+<li>Source allowlists, denylists, freshness controls, and spend caps.</li>
+<li>Bring-your-own-key support plus a managed provider pool.</li>
+<li>Usage ledger, audit export, shared caches, and known-answer evaluations.</li>
+<li>Organization policies defining which agents and people can use each source or tool.</li>
+</ul>
+<p>The durable advantage is the governed retrieval layer: routing, ranking, compression, provenance, caching, policy, evaluation, and private indexes. A generic MCP directory or proxy is not enough.</p>
+
+<h2 class="headline-section">Packaging hypothesis</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Candidate Search MCP plans"><table class="cs-table">
+<thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Included</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td><strong>Developer</strong></td><td>Free</td><td>1 user, 3 clients, 1,000 managed searches each month, public web and docs, BYOK</td><td>Evaluate without a purchase decision</td></tr>
+<tr><td><strong>Pro</strong></td><td>$29/month</td><td>5 users, 5,000 searches, repositories, monitors, recipes, shared policy</td><td>Put an individual or small agent team into regular use</td></tr>
+<tr><td><strong>Team</strong></td><td>$99/month</td><td>25 users, 20,000 searches, private connectors, audit export, shared caches, evaluation dashboard</td><td>Move governed retrieval into production</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>Annual contract</td><td>Committed usage, SSO/SCIM, RBAC, retention controls, private deployment, SLA and support</td><td>Meet organizational security and operating requirements</td></tr>
+</tbody></table></div>
+
+<h2 class="headline-section">Meter</h2>
+<p>Use a <strong>search operation</strong> as the customer-facing unit. A standard operation includes query planning, retrieval, ranking, evidence extraction, and a bounded result set. Deep research uses a disclosed operation bundle; monitor runs consume one operation; private indexing receives a storage and synchronization allowance.</p>
+<p>Do not sell unlimited managed search. Provider costs vary, while deep research and private indexing can be unbounded. Normalize that complexity for the customer and protect margin through provider routing, caching, hard free-tier limits, and configurable paid-plan caps.</p>
+
+<h2 class="headline-section">Go to market</h2>
+<ol>
+<li>Publish first-party connection recipes for Claude, Codex, VS Code, Cursor, and JetBrains.</li>
+<li>Offer a ten-minute connect-and-prove flow backed by known-answer evaluation.</li>
+<li>Package code and docs, enterprise research, support evidence, and account research as initial search recipes.</li>
+<li>Convert teams on shared policy, private sources, monitoring, evidence, and auditability—not a larger generic quota.</li>
+<li>Use MCP registries for discovery while owning billing, identity, search quality, and evidence directly.</li>
+</ol>
+
+<h2 class="headline-section">Decision and validation</h2>
+<p>Run a <strong>six-week pricing experiment</strong> with the four tiers above. Track activation, searches per active user, provider cost per operation, cache hit rate, cited-result acceptance, cap hits, conversion, and gross margin by operation type.</p>
+<p>The decision gate is willingness to pay for reliable governed search across agents. If customers perceive the offer as another MCP wrapper, stop; protocol access alone is not a business.</p>
+
+<p class="cta-block"><a class="cta cs-btn cs-btn-md cs-btn-primary" data-cta-location="search-mcp-cta" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Discuss the model &rarr;</a></p>
+</div></main>
+
+<footer><div class="wrap"><span>CoreStory V3 &middot; <a href="index.html">Back to home</a> &middot; <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> &middot; <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span></div></footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden><div class="wrap">
+<p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose. No session replay, advertising, or raw form values. See our <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a>.</p>
+<div class="privacy-actions"><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button><button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button></div>
+</div></section>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

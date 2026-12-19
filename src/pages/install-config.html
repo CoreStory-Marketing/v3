@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreStory V3 — Install & Config Guide</title>
+<meta name="description" content="Complete install and configuration reference for CoreStory V3: local binary, MCP server, IDE integrations (VS Code, JetBrains, Cursor, Claude Code, Codex CLI, GitHub Copilot), CI harness, and user config.">
+<link rel="canonical" href="https://v3.corestory.ai/install-config">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="CoreStory V3 — Install & Config Guide">
+<meta property="og:description" content="Complete install and configuration reference for CoreStory V3.">
+<meta property="og:url" content="https://v3.corestory.ai/install-config">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-install-config-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoreStory V3 — Install & Config Guide">
+<meta name="twitter:description" content="Complete install and configuration reference for CoreStory V3.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-install-config-og.png">
+<!-- ds-v1 bundle is unchanged; CSP prevents its legacy remote font import. -->
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'install-config'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site" data-surface="banner"><div class="wrap">
+<a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a>
+<nav class="label" aria-label="Main navigation"><a href="index.html">V3 home</a><a href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Proof</a><a href="install-config.html">Install &amp; Config Guide</a><a href="ontologies.html">Ontologies</a><a href="trust-engine.html">Trust Engine</a><a href="polymorphic-agent.html">Polymorphic Agent</a><a href="living-intelligence.html">Living Intelligence</a></nav>
+</div></header>
+
+<main id="main" data-surface="hero">
+<div class="wrap">
+
+  <p class="eyebrow code">Reference</p>
+  <h1 class="headline-medium">Install &amp; Config Constructions</h1>
+  <p class="subtitle body-large">Complete reference for deploying CoreStory V3 (Plot) across IDE integrations, CI harnesses, and local environments. One binary, self-configuring into any client.</p>
+
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc cs-card" aria-label="Table of contents">
+    <h2 class="callout">Contents</h2>
+    <ul>
+      <li><a href="#binary">1. Binary — Single Artifact</a></li>
+      <li><a href="#mcp">2. MCP Server Protocol</a></li>
+      <li><a href="#ide">3. Per-Client Configs</a></li>
+      <li><a href="#ci">4. CI / Test Harness</a></li>
+      <li><a href="#demo-repo">5. Demo Repo Structure</a></li>
+      <li><a href="#config">6. User Config File</a></li>
+      <li><a href="#quickstart">7. Environment Quickstart</a></li>
+      <li><a href="#schema">8. Artifact Schema &amp; Acceptance</a></li>
+      <li><a href="#appendix">Appendix: Current State</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. BINARY -->
+  <h2 class="headline-section" id="binary">1. CoreStory Binary — Single Artifact Distribution</h2>
+  <p>All IDE and harness integrations start from one binary: <code>corestory</code> (built from the Plot monorepo). The binary exposes subcommands for ingest, refine, MCP server, CLI query, and local web UI.</p>
+
+  <h3 class="callout">Employee installation</h3>
+  <p>Get CoreStory is the canonical download center for CoreStory V3. Choose your platform and follow the current installation guidance there: <a href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">get.corestory.ai</a>.</p>
+  <p>Do not use Homebrew, Cargo, container registries, source-package registries, or direct release URLs for employee setup. Those routes are not published employee distribution channels.</p>
+
+  <h3 class="callout">Binary contract</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code># Version and hash
+corestory --version     # e.g. corestory 0.1.0
+sha256sum $(which corestory)
+
+# Important subcommands
+corestory init          # create .corestory/store.db
+corestory ingest        # embed and store corpus
+corestory refine        # run graph-semantics refinement
+corestory mcp           # MCP stdio server (see section 2)
+corestory web           # local web UI
+corestory config        # view effective config, validate roles</code></pre>
+  <p>The binary must be on <code>PATH</code> or pointed to by IDE MCP configs. First run checks <code>~/.config/corestory/config.toml</code> (see <a href="#config">section 6</a>).</p>
+
+  <hr class="section-divider">
+
+  <!-- 2. MCP -->
+  <h2 class="headline-section" id="mcp">2. MCP Server Protocol — Transport Layer</h2>
+  <p>Every IDE and CLI client connects via the Model Context Protocol (MCP) over stdio. The server exposes 8 read-only tools and supports an optional watch-mode for live working-tree awareness.</p>
+
+  <h3 class="callout">Server invocation</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code># Standard mode (pre-ingested corpus)
+corestory mcp --path /path/to/repo --no-watch
+
+# Watch mode (live re-ingest on file changes)
+corestory mcp --path /path/to/repo</code></pre>
+
+  <h3 class="callout">Exposed tools</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table class="cs-table">
+    <thead><tr><th scope="col">Tool</th><th scope="col">Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>overview</code></td><td>Corpus-level graph summary</td></tr>
+      <tr><td><code>search</code></td><td>Semantic / code search</td></tr>
+      <tr><td><code>get_entity</code></td><td>Retrieve entity by ID</td></tr>
+      <tr><td><code>ground</code></td><td>Ground claim against source evidence</td></tr>
+      <tr><td><code>explain</code></td><td>Explain a relationship or entity</td></tr>
+      <tr><td><code>read_file</code></td><td>Read source file from corpus</td></tr>
+      <tr><td><code>list_files</code></td><td>List tracked files in corpus</td></tr>
+      <tr><td><code>corpus_info</code></td><td>Metadata: file count, chunk count, coverage</td></tr>
+    </tbody>
+  </table></div>
+  <p>The MCP server is the sole integration surface. Every client connects via its own config format pointing to this server.</p>
+
+  <hr class="section-divider">
+
+  <!-- 3. PER-CLIENT -->
+  <h2 class="headline-section" id="ide">3. Per-Client Configurations</h2>
+
+  <h3 class="callout">3a. Portable .mcp.json (repo-root)</h3>
+  <p>Supported by VS Code, Copilot, and JetBrains. Place at the repo root; auto-discovered in trusted workspaces. Generate from a template to substitute the absolute path.</p>
+<pre class="code" tabindex="0" aria-label="Code example"><code>{
+  "mcpServers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/corestory",
+      "args": ["mcp", "--path", "/absolute/path/to/repo", "--no-watch"]
+    }
+  }
+}</code></pre>
+
+  <h3 class="callout">3b. VS Code (.vscode/mcp.json)</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code>{
+  "servers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/corestory",
+      "args": ["mcp", "--path", "/absolute/path/to/repo"]
+    }
+  }
+}</code></pre>
+  <p>Verification: <kbd>Cmd+Shift+P</kbd> → MCP: List Servers → confirm corestory appears with 8 tools loaded.</p>
+
+  <h3 class="callout">3c. Claude Code (headless / CLI)</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code>claude --print --model sonnet --strict-mcp-config \
+  --mcp-config /absolute/path/to/.mcp.json \
+  --output-format stream-json \
+  "$(cat prompts/connector-canary.txt)"</code></pre>
+
+  <h3 class="callout">3d. Codex CLI</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code>CODEX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+
+# Register MCP server
+$CODEX mcp add corestory -- \
+  /usr/local/bin/corestory mcp --path /repo --no-watch
+
+# Verify
+$CODEX mcp list
+
+# Execute canary (ephemeral, explicit model)
+$CODEX exec --ephemeral --model gpt-4o \
+  --cd /path/to/repo "$(cat prompts/connector-canary.txt)"</code></pre>
+
+  <h3 class="callout">3e. GitHub Copilot</h3>
+  <p>Supports the portable <code>.mcp.json</code> format for VS Code. For Copilot CLI, config lives at <code>~/.copilot/mcp-config.json</code>.</p>
+<pre class="code" tabindex="0" aria-label="Code example"><code>// ~/.copilot/mcp-config.json (user-level, Copilot CLI)
+{
+  "mcpServers": {
+    "corestory": {
+      "type": "local",
+      "command": "/usr/local/bin/corestory",
+      "args": ["mcp", "--path", "/repo", "--no-watch"],
+      "tools": ["overview", "search", "get_entity", "ground",
+                "explain", "read_file", "list_files", "corpus_info"]
+    }
+  }
+}</code></pre>
+
+  <h3 class="callout">3f. JetBrains IDEs (IntelliJ, WebStorm, PyCharm, GoLand)</h3>
+  <p>Uses repo-root <code>.mcp.json</code> (since 2024.3 EAP). For Remote Development over SSH, point <code>command</code> to the remote binary path.</p>
+<pre class="code" tabindex="0" aria-label="Code example"><code>{
+  "mcpServers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "/home/user/.local/bin/corestory",
+      "args": ["mcp", "--path", "/home/user/projects/repo", "--no-watch"]
+    }
+  }
+}</code></pre>
+
+  <h3 class="callout">3g. Cursor</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code>// .cursor/mcp.json or .mcp.json at repo root
+{
+  "mcpServers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/corestory",
+      "args": ["mcp", "--path", "/absolute/path/to/repo"]
+    }
+  }
+}</code></pre>
+
+  <hr class="section-divider">
+
+  <!-- 4. CI HARNESS -->
+  <h2 class="headline-section" id="ci">4. CI / Test Harness Integration</h2>
+  <p>The MCP Connector Demo Harness validates CoreStory connectivity from every client. It distinguishes four states: <strong>Configured</strong>, <strong>Connected</strong>, <strong>Used</strong>, and <strong>Grounded</strong>.</p>
+  <p>The public <a href="proof.html" data-content-id="v3/proof" data-content-type="evidence">evidence register</a> shows a pinned corpus-level gate, including its failed run and reproducibility limits.</p>
+
+  <h3 class="callout">4a. Direct MCP Protocol Canary (no model)</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code>./scripts/protocol-canary --path /path/to/demo-repo
+# Spawns corestory MCP, sends init, lists tools, exercises all 8,
+# asserts expected tools, corpus identity, search, read_file.
+# Exits nonzero on any failed assertion.</code></pre>
+
+  <h3 class="callout">4b. Full Client Matrix Runner</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code># Run every available client/model lane from fresh clone
+./scripts/run-matrix --path /path/to/demo-repo \
+  --clients claude,codex,copilot
+
+# Individual lane runners
+./scripts/run-claude  --path /repo --model sonnet
+./scripts/run-codex   --path /repo --model gpt-4o
+./scripts/run-copilot --path /repo --model gpt-4o
+
+# Summary
+./scripts/summarize --last</code></pre>
+
+  <h3 class="callout">4c. Liveness Mutation Test</h3>
+<pre class="code" tabindex="0" aria-label="Code example"><code># Verifies watch-mode picks up uncommitted changes
+./scripts/doctor --liveness --path /path/to/clone</code></pre>
+
+  <h3 class="callout">4d. GitHub Actions CI</h3>
+  <p>CI installation follows the distribution guidance at <a href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">get.corestory.ai</a>. Request the approved runner integration through CoreStory; do not copy a package-manager, registry, or direct-download command from this page into CI.</p>
+
+  <hr class="section-divider">
+
+  <!-- 5. DEMO REPO -->
+  <h2 class="headline-section" id="demo-repo">5. Demo Repository Structure (plot-mcp-demo)</h2>
+<pre class="code" tabindex="0" aria-label="Code example"><code>plot-mcp-demo/
+&#x251C;&#x2500;&#x2500; README.md                  # Quickstart
+&#x251C;&#x2500;&#x2500; AGENTS.md                   # Agent behavior contract
+&#x251C;&#x2500;&#x2500; .mcp.json                   # Portable MCP config
+&#x251C;&#x2500;&#x2500; .github/
+&#x2502;   &#x2514;&#x2500;&#x2500; copilot-instructions.md  # Copilot behavior hints
+&#x251C;&#x2500;&#x2500; fixtures/
+&#x2502;   &#x2514;&#x2500;&#x2500; known-answers.json       # Ground-truth assertions
+&#x251C;&#x2500;&#x2500; prompts/
+&#x2502;   &#x2514;&#x2500;&#x2500; connector-canary.txt    # Fixed canary prompt
+&#x251C;&#x2500;&#x2500; scripts/
+&#x2502;   &#x251C;&#x2500;&#x2500; doctor                 # Health check (binary, config, store)
+&#x2502;   &#x251C;&#x2500;&#x2500; protocol-canary        # Direct MCP protocol verification
+&#x2502;   &#x251C;&#x2500;&#x2500; run-claude             # Claude lane runner
+&#x2502;   &#x251C;&#x2500;&#x2500; run-codex              # Codex lane runner
+&#x2502;   &#x251C;&#x2500;&#x2500; run-copilot            # Copilot lane runner
+&#x2502;   &#x251C;&#x2500;&#x2500; run-matrix             # Full matrix orchestrator
+&#x2502;   &#x2514;&#x2500;&#x2500; summarize              # Aggregated report
+&#x2514;&#x2500;&#x2500; artifacts/
+    &#x2514;&#x2500;&#x2500; .gitkeep</code></pre>
+  <p>Every comparative lane starts from the same immutable commit with a fresh store. Each run produces a manifest (see <a href="#schema">section 8</a>).</p>
+
+  <hr class="section-divider">
+
+  <!-- 6. USER CONFIG -->
+  <h2 class="headline-section" id="config">6. User-Level Configuration (~/.config/corestory/config.toml)</h2>
+  <p>The single user-level config file defines provider endpoints, model lanes, role bindings, and the database backend. The MCP server inherits this config.</p>
+<pre class="code" tabindex="0" aria-label="Code example"><code># ~/.config/corestory/config.toml
+
+[providers.litellm]
+kind = "openai"
+endpoint = "https://litellm.example.com/v1"
+api_key = "$LITELLM_API_KEY"
+
+[providers.local]
+kind = "openai"
+endpoint = "http://localhost:11434/v1"
+api_key = "ollama"
+
+[models.embedder]
+provider = "litellm"
+kind = "embedding"
+deployment = "text-embedding-3-small"
+dimension = 1536
+
+[models.coder]
+provider = "local"
+kind = "completion"
+deployment = "qwen2.5-coder:14b"
+
+[roles]
+embeddings = "embedder"
+graph_semantics = { model = "coder", max_tokens = 4096 }
+
+[database]
+backend = "postgres"
+url = "postgresql:///plot_v3?host=/tmp"
+max_connections = 32
+
+[ingest]
+embed_concurrency = 1
+
+[refine]
+concurrency = 8
+
+[resilience]
+max_attempts = 2
+timeout_secs = 120</code></pre>
+  <p>Credentials should use environment variable references or keychain-backed secrets. See the Plot repo <code>docs/configuration.md</code> for the full schema.</p>
+
+  <hr class="section-divider">
+
+  <!-- 7. QUICKSTART -->
+  <h2 class="headline-section" id="quickstart">7. Environment Quickstart (new machine)</h2>
+  <ol>
+    <li>Open <a href="https://get.corestory.ai" data-content-id="corestory/download" data-content-type="download" data-external="corestory">get.corestory.ai</a> and choose the verified artifact for your platform.</li>
+    <li>Complete the installation steps supplied with that artifact.</li>
+    <li>Use the configuration and MCP examples in this reference after the installer confirms that CoreStory is available.</li>
+  </ol>
+
+  <hr class="section-divider">
+
+  <!-- 8. SCHEMA -->
+  <h2 class="headline-section" id="schema">8. Artifact Schema &amp; Acceptance Criteria</h2>
+  <p>Every integration verification run produces a manifest:</p>
+<pre class="code" tabindex="0" aria-label="Code example"><code>{
+  "run_id": "uuid",
+  "mode": "cold|warm-demo|bare",
+  "client": "claude|codex|copilot-cli|cursor|jetbrains",
+  "client_version": "...",
+  "requested_model": "sonnet",
+  "resolved_model": "claude-sonnet-4-20250514",
+  "repo_commit": "abc123",
+  "dirty_file_count": 0,
+  "corestory_binary": "/usr/local/bin/corestory",
+  "corestory_version": "0.1.0",
+  "corestory_sha256": "...",
+  "store_fresh": true,
+  "status": "pass|fail|blocked"
+}</code></pre>
+  <p>The handoff is complete when:</p>
+  <ul>
+    <li>A single command runs the direct MCP canary.</li>
+    <li>A single command runs all available client/model lanes from a fresh clone.</li>
+    <li>Tool-use evidence proves the model used CoreStory.</li>
+    <li>Final answers contain valid source paths passing known-answer checks.</li>
+    <li>The watch-mode mutation test proves uncommitted changes become visible.</li>
+    <li>No credentials appear in artifacts or logs.</li>
+  </ul>
+
+  <hr class="section-divider">
+
+  <!-- APPENDIX -->
+  <h2 class="headline-section" id="appendix">Appendix: Current Verified State (kermit, Oct 2026)</h2>
+  <ul>
+    <li><strong>Binary</strong>: corestory 0.1.0 at <code>~/.local/bin/corestory</code></li>
+    <li><strong>Claude Code v2.1.285</strong>: no MCP servers configured yet</li>
+    <li><strong>Codex CLI v0.160.0</strong>: has MCP entries but no corestory server</li>
+    <li><strong>VS Code v1.140.0</strong>: Copilot extension not installed via CLI</li>
+    <li><strong>GitHub Copilot CLI</strong>: not installed</li>
+    <li><strong>MCP probe</strong>: <code>tools/list</code> works, but no ingested corpus to query</li>
+  </ul>
+  <p class="cta-block"><a class="cta cs-btn cs-btn-md cs-btn-primary" data-cta-location="install-config-cta" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Talk to an expert &rarr;</a></p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CoreStory V3 &middot; <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a>
+    &middot; <a href="index.html">Back to home</a>
+    &middot; <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span>
+  </div>
+</footer>
+
+<!-- Consent surface -->
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <div class="wrap">
+    <p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you
+    choose. No session replay, advertising, or raw form values. See our
+    <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a>.</p>
+    <div class="privacy-actions">
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button>
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button>
+    </div>
+  </div>
+</section>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

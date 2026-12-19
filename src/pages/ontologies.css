@@ -1,0 +1,156 @@
+/* Ontology-only extensions to the shared Control Room components. */
+.ontology-main .ontology-lead {
+  font-family: var(--font-condensed);
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.08;
+  text-wrap: balance;
+  margin-bottom: var(--space-6);
+}
+.ontology-main .concept-hero .wrap {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.ontology-main .ontology-overview {
+  gap: var(--space-6);
+}
+.ontology-main .ontology-overview h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-accent);
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1;
+}
+.ontology-main .ontology-overview p {
+  margin: 0 0 var(--space-3);
+}
+.ontology-main .ontology-terms,
+.ontology-main .ontology-namespace,
+.ontology-main .ontology-trace-note {
+  color: var(--ink-muted);
+}
+.ontology-main .ontology-bridge-label {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--dark-gray);
+  border-bottom: 1px solid var(--dark-gray);
+  color: var(--ink-muted);
+}
+.ontology-main .status-card p:last-child {
+  margin-bottom: 0;
+}
+.ontology-main .ontology-relations {
+  margin: 0 0 var(--space-6);
+}
+.ontology-main .ontology-relations > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--dark-gray);
+}
+.ontology-main .ontology-relations dt {
+  color: var(--ink-accent);
+}
+.ontology-main .ontology-relations dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.ontology-main .ontology-example-intro {
+  margin-bottom: var(--space-8);
+}
+.ontology-main .ontology-trace {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--dark-gray);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+}
+.ontology-main .ontology-trace figcaption {
+  margin-bottom: var(--space-6);
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.ontology-main .ontology-link-root {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--dark-gray);
+  margin-bottom: 0;
+}
+.ontology-main .ontology-link-root > code {
+  color: var(--ink-accent);
+}
+.ontology-main .ontology-link-root > span,
+.ontology-main .ontology-targets dd > span,
+.ontology-main .ontology-evidence-chain li > span {
+  display: block;
+  color: var(--ink-muted);
+  margin-top: var(--space-2);
+}
+.ontology-main .ontology-targets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: var(--space-4) 0 var(--space-8);
+}
+.ontology-main .ontology-targets dt {
+  margin-bottom: var(--space-3);
+  color: var(--ink-muted);
+}
+.ontology-main .ontology-targets dd {
+  margin: 0;
+}
+.ontology-main .ontology-evidence-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ontology-main .ontology-evidence-chain li {
+  margin: 0;
+  border-top: 1px solid var(--dark-gray);
+  padding-top: var(--space-4);
+}
+.ontology-main .ontology-evidence-chain li > code {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--ink-accent);
+}
+.ontology-main .ontology-check {
+  border-top: 4px solid var(--gold);
+  background: var(--surface-raised);
+  padding: var(--space-6);
+  margin: var(--space-8) 0 var(--space-6);
+}
+.ontology-main .ontology-check h3 {
+  margin-top: 0;
+}
+.ontology-main .ontology-check p:last-child {
+  margin-bottom: 0;
+}
+.ontology-main .ontology-source-links {
+  line-height: 1.8;
+  margin-top: var(--space-6);
+}
+.ontology-main .ontology-downloads ul {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+}
+.ontology-main pre {
+  max-width: 100%;
+}
+@media (max-width: 800px) {
+  .ontology-main .concept-hero .wrap,
+  .ontology-main .ontology-relations > div,
+  .ontology-main .ontology-targets,
+  .ontology-main .ontology-evidence-chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ontology-main .ontology-relations > div {
+    gap: var(--space-3);
+  }
+}
+@media (max-width: 480px) {
+  .ontology-main .ontology-overview,
+  .ontology-main .ontology-trace {
+    padding: var(--space-4);
+  }
+}

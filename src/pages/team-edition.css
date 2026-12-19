@@ -1,0 +1,12 @@
+/* Team Edition proposal: Control Room / Builder, pinned ds-v1 tokens. */
+.edition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); padding: var(--space-8) 0; border-top: 1px solid var(--dark-gray); }
+.edition-list { margin: var(--space-8) 0; }
+.edition h3 { margin-top: 0; }
+.edition dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-4) var(--space-6); margin: 0; }
+.edition dt { font-family: var(--font-condensed); font-weight: var(--body-strong-weight); }
+.edition dd { margin: 0; }
+@media (max-width: 800px) {
+  .edition { grid-template-columns: 1fr; gap: var(--space-4); }
+  .edition dl { grid-template-columns: 1fr; gap: var(--space-2); }
+  .edition dd { margin-bottom: var(--space-4); }
+}

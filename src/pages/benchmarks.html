@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-expression="control-room" data-audience="builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreStory V3 Benchmarks — measured agent outcomes</title>
+<meta name="description" content="A scoped November 2026 benchmark report for CoreStory V3: hidden-rule tickets, rule coverage, cost per fix, method, and limitations.">
+<link rel="canonical" href="https://v3.corestory.ai/benchmarks">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="CoreStory V3 Benchmarks — measured agent outcomes">
+<meta property="og:description" content="Comparable hidden-rule outcomes at approximately one-tenth the cost per fix in a scoped benchmark.">
+<meta property="og:url" content="https://v3.corestory.ai/benchmarks">
+<meta property="og:image" content="https://v3.corestory.ai/assets/v3-benchmarks-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoreStory V3 Benchmarks — measured agent outcomes">
+<meta name="twitter:description" content="Comparable hidden-rule outcomes at approximately one-tenth the cost per fix in a scoped benchmark.">
+<meta name="twitter:image" content="https://v3.corestory.ai/assets/v3-benchmarks-og.png">
+<meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; font-src 'self';">
+<link rel="stylesheet" href="assets/brand/dist/tokens.css">
+<link rel="stylesheet" href="assets/brand/design-system/components/bundle.css">
+<link rel="stylesheet" href="assets/brand/type-bindings.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="issue-intake.css">
+<script src="assets/brand/vendor/react.production.min.js" defer></script>
+<script src="assets/brand/design-system/components/bundle.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>window.V3_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'benchmarks'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site" data-surface="banner">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CoreStory V3 home"><img src="assets/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg" alt="CoreStory"></a>
+    <nav class="label" aria-label="Main navigation"><a href="index.html">V3 home</a><a href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Proof</a><a href="benchmarks.html" aria-current="page" data-content-id="v3/benchmarks" data-content-type="evidence">Benchmarks</a><a href="install-config.html">Reference</a></nav>
+  </div>
+</header>
+<main id="main" class="benchmark-main">
+  <section class="benchmark-hero" data-surface="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow code">Benchmark report · November 2026</p>
+        <h1>Comparable rule-aware outcomes at about one-tenth the cost per fix.</h1>
+        <p class="subtitle body-large">On deliberately difficult hidden-rule change tickets, DeepSeek-V4.1-Flash with CoreStory V3 fixed or flagged 76% of attempts. That was comparable to Claude Opus 5.5 with V3 at 74%, at approximately one-tenth of its list-price cost per fix.</p>
+        <p class="proof-summary">This is a scoped internal benchmark, not an independently reproduced customer result or a universal model ranking. The task selection, treatment, cost definition, and limits are stated below.</p>
+      </div>
+      <aside class="benchmark-callout" aria-label="Key benchmark result">
+        <p class="eyebrow code">Cost-performance observation</p>
+        <p class="metric">≈1/10</p>
+        <p><strong>the list-price cost per fix</strong> for DeepSeek-V4.1-Flash with CoreStory V3, compared with Claude Opus 5.5 with CoreStory V3. The same comparison is approximately one-fifth against Claude Sonnet 5.5 with CoreStory V3.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="eyebrow code">01 — Results</p>
+      <h2 class="headline-section" id="results-title">The lower-cost model reached comparable hidden-rule outcomes in this task set.</h2>
+      <div class="benchmark-grid">
+        <article>
+          <p class="eyebrow code">DeepSeek + V3</p>
+          <p class="metric">76%</p>
+          <p>of hard-ticket attempts fixed or flagged the unstated rule.</p>
+        </article>
+        <article>
+          <p class="eyebrow code">Claude Opus + V3</p>
+          <p class="metric">74%</p>
+          <p>of hard-ticket attempts fixed or flagged the unstated rule.</p>
+        </article>
+        <article>
+          <p class="eyebrow code">DeepSeek + V3</p>
+          <p class="metric">58%</p>
+          <p>of hard-ticket attempts fixed outright.</p>
+        </article>
+      </div>
+      <p>Across the open-weight models tested with CoreStory V3, fixed-or-flagged rates ranged from 61% to 76%; fixed-outcome rates ranged from 50% to 58%. These are task-set results, not a claim that any model will perform equivalently on every codebase or ticket.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Hard-ticket benchmark results">
+        <table class="evidence-ledger benchmark-table">
+          <thead><tr><th scope="col">Model</th><th scope="col">Working alone</th><th scope="col">With CoreStory V3</th><th scope="col">Scope</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DeepSeek-V4.1-Flash</strong></td><td>43% fixed or flagged<br>26% fixed</td><td><span class="metric">76%</span> fixed or flagged<br><span class="metric">58%</span> fixed</td><td>139 V3 attempts</td></tr>
+            <tr><td><strong>GLM-5.3</strong></td><td>29% fixed or flagged<br>14% fixed</td><td><span class="metric">73%</span> fixed or flagged<br><span class="metric">50%</span> fixed</td><td>140 V3 attempts</td></tr>
+            <tr><td><strong>Kimi-K3.1-Pro</strong></td><td>29% fixed or flagged<br>24% fixed</td><td><span class="metric">61%</span> fixed or flagged<br><span class="metric">50%</span> fixed</td><td>133 V3 attempts</td></tr>
+            <tr><td><strong>Claude Opus 5.5</strong></td><td>36% fixed or flagged<br>1% fixed</td><td><span class="metric">74%</span> fixed or flagged<br><span class="metric">44%</span> fixed</td><td>140 V3 attempts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="benchmark-note">“Flagged” means the agent did not complete the fix, but named the hidden rule’s location and the conflicting value for a reviewer. It is not counted as a completed fix.</p>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="coverage" aria-labelledby="coverage-title">
+    <div class="wrap">
+      <p class="eyebrow code">02 — Rule coverage and routine work</p>
+      <h2 class="headline-section" id="coverage-title">The catalog covered the rule locations that one-off agent sessions missed.</h2>
+      <div class="benchmark-grid">
+        <article><p class="eyebrow code">Catalog coverage</p><p class="metric">98%</p><p>of 515 known rule locations covered by CoreStory V3.</p></article>
+        <article><p class="eyebrow code">Frontier agent range</p><p class="metric">42–88%</p><p>of the same rule locations reached by one-off frontier-model sessions.</p></article>
+        <article><p class="eyebrow code">Routine changes</p><p class="metric">50% → 80%</p><p>unstated rules kept intact by Claude Sonnet, alone then with CoreStory V3.</p></article>
+      </div>
+      <p>The coverage measurement used 256 known business rules at 515 locations in a 250,000-line COBOL and Java codebase. The catalog is built once and reused; agents working alone begin a new repository-reading session for each task.</p>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="cost" aria-labelledby="cost-title">
+    <div class="wrap">
+      <p class="eyebrow code">03 — Cost</p>
+      <h2 class="headline-section" id="cost-title">Different measures answer different cost questions.</h2>
+      <div class="proof-columns">
+        <article class="proof-panel">
+          <h3>Cost per rule found</h3>
+          <p><span class="metric">17–35%</span> lower model cost per rule found, for the task of finding every location where a rule lives. The Claude model range was 32.2% to 34.6% lower; gpt-6.1-sol was 17.3% lower.</p>
+          <p class="benchmark-note">Cost per rule found is total model spend across searches divided by rule locations found. It does not include platform, operator, or customer delivery cost.</p>
+        </article>
+        <article class="proof-panel">
+          <h3>Cost per completed hard-ticket fix</h3>
+          <p><span class="metric">≈1/10</span> of the Claude Opus 5.5 with V3 list-price cost per fix for DeepSeek-V4.1-Flash with V3. The DeepSeek comparison against Claude Sonnet 5.5 with V3 was approximately one-fifth.</p>
+          <p class="benchmark-note">Cost per fix is total model list-price spend divided by successful fixes; it excludes flagged-but-unfixed attempts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <p class="eyebrow code">04 — Method</p>
+      <h2 class="headline-section" id="method-title">Known answers, fixed scoring, and like-for-like comparisons.</h2>
+      <div class="benchmark-grid">
+        <article><h3>Hidden answer keys</h3><p>Each test had a key for rule locations and values that agents did not receive. Scoring was performed by code, not a model judge.</p></article>
+        <article><h3>Same model, with and without</h3><p>Each model was compared with itself working alone and with CoreStory V3; results were reported per model rather than pooled.</p></article>
+        <article><h3>Fixed task definition</h3><p>Hard tickets were evaluated across four codebases. A completed fix had to satisfy the requested change and preserve the hidden rule.</p></article>
+      </div>
+      <p>Open-weight models used the same task harness, catalog, and scorers as the frontier runs. Only the model changed, using default settings without tuning.</p>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="limitations" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="eyebrow code">05 — Limitations</p>
+      <h2 class="headline-section" id="limits-title">What this report does not establish.</h2>
+      <div class="proof-columns">
+        <ul>
+          <li><strong>Selected hard tickets:</strong> the tickets were chosen because agents working alone fail them. Standalone rates are not typical-ticket estimates.</li>
+          <li><strong>Internal benchmark:</strong> the runs have not been independently reproduced.</li>
+          <li><strong>No customer outcome claim:</strong> these measurements do not establish production reliability, adoption, or a customer-specific return.</li>
+        </ul>
+        <ul>
+          <li><strong>List-price model cost only:</strong> cost comparisons exclude infrastructure, implementation, review, and operational costs.</li>
+          <li><strong>Equivalency is scoped:</strong> similar fixed-or-flagged rates on this task set do not establish general model equivalency.</li>
+          <li><strong>Snapshot, not a release guarantee:</strong> results depend on the stated models, harness, corpus, and configuration.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="benchmark-section" id="provenance" aria-labelledby="provenance-title">
+    <div class="wrap">
+      <p class="eyebrow code">06 — Provenance</p>
+      <h2 class="headline-section" id="provenance-title">Published from the retained benchmark report.</h2>
+      <p>The source is the retained <code>CoreStory v3 Benchmarks</code> report, downloaded 2026-11-10 from the shared artifact supplied for this publication. It presents the benchmark as a launch benchmark and dates its results to October 2026. The artifact itself is internal supporting material; this page does not expose a private share token or private infrastructure link.</p>
+      <p class="cta-block"><a class="cta cs-btn cs-btn-md cs-btn-primary" data-cta-location="benchmarks-cta" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Request the benchmark packet →</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>CoreStory V3 · <a href="index.html">Home</a> · <a href="proof.html" data-content-id="v3/proof" data-content-type="evidence">Proof</a> · <a href="install-config.html">Reference</a> · <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage blurb" type="button" data-consent-manage>Privacy choices</button></span>
+  </div>
+</footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <div class="wrap">
+    <p>We use privacy-minimal analytics to understand which parts of this page help. PostHog stays off until you choose. No session replay, advertising, or raw form values.</p>
+    <div class="privacy-actions">
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-accept>Accept analytics</button>
+      <button class="privacy-action cs-btn cs-btn-md cs-btn-quiet" type="button" data-consent-reject>Reject</button>
+    </div>
+  </div>
+</section>
+<script src="issue-intake.js" defer></script>
+</body>
+</html>

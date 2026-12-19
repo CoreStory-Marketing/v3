@@ -1,0 +1,21 @@
+/* Proposed learning pages: Control Room / Builder; pinned brand tokens. */
+.learning-main { padding: 0; }
+.learning-hero { padding: var(--space-16) 0; border-bottom: 1px solid var(--dark-gray); }
+.learning-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-12); align-items: start; }
+.learning-hero h1 { max-width: 20ch; }
+.learning-panel { padding: var(--space-6); background: var(--surface-raised); border: 1px solid var(--dark-gray); border-radius: var(--radius-md); }
+.learning-panel h2,.learning-panel h3 { margin-top: 0; }
+.learning-section { padding: var(--space-12) 0; border-bottom: 1px solid var(--dark-gray); }
+.learning-section h2 { margin-top: 0; }
+.learning-section p { max-width: 78ch; }
+.learning-journey { list-style: none; padding: 0; margin: var(--space-8) 0 0; }
+.learning-journey li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--dark-gray); margin: 0; }
+.learning-journey h3 { margin: 0; font-size: var(--callout-size); line-height: var(--callout-leading); }
+.learning-journey p { margin: 0; }
+.learning-names { margin: 0 0 var(--space-6); }
+.learning-names dt { font-family: var(--font-condensed); font-size: var(--callout-size); margin-bottom: var(--space-2); }
+.learning-names dd { margin: 0 0 var(--space-6); }
+@media (max-width: 800px) {
+  .learning-split,.learning-journey li { grid-template-columns: 1fr; gap: var(--space-6); }
+  .learning-hero { padding: var(--space-8) 0; }
+}
